@@ -1,10 +1,20 @@
 import type { Metadata } from 'next';
+import { GeistMono } from 'geist/font/mono';
+import { Shantell_Sans } from 'next/font/google';
 import './globals.css';
 
+const hand = Shantell_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-hand',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
-  title: 'LeetLock — Turn distracting sites into coding gates',
+  metadataBase: new URL('https://leetlock.app'),
+  title: 'LeetLock — Earn your distractions',
   description:
-    'A Chrome extension for programmers. Solve a coding problem, earn timed access. Fail, the tab closes.',
+    'A Chrome extension for programmers. Every blocked site costs one coding problem. Solve it, earn timed access. Fail, the tab closes.',
 };
 
 export default function RootLayout({
@@ -13,11 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <head>
-        <meta name="color-scheme" content="dark" />
-      </head>
-      <body className="bg-bg text-text font-sans antialiased">{children}</body>
+    <html lang="en" className={`${hand.variable} ${GeistMono.variable}`}>
+      <body className="bg-bg text-text font-hand antialiased">{children}</body>
     </html>
   );
 }

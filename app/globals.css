@@ -2,16 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Dark-on-white, hand-drawn. Palette taken from the leetmeow mark:
+   charcoal ink on warm paper. */
 @layer base {
+  :root {
+    --bg: #fbfaf6;          /* warm paper */
+    --paper: #ffffff;       /* cards / panels */
+    --ink: #3d3d3d;         /* the leetmeow charcoal — strokes, borders, headings */
+    --ink-soft: #5a5754;
+    --text: #2c2a28;        /* body */
+    --muted: #6f6a64;
+    --faint: #a39d94;
+    --line: #e4ded2;        /* soft rule lines */
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    background-color: #0A0A0A;
-    color: #EDEDED;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-hand), ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: #FFFFFF;
-    color: #0A0A0A;
+    background-color: #3d3d3d;
+    color: #fbfaf6;
+  }
+}
+
+@layer utilities {
+  /* Hand-drawn, slightly wobbly box outlines. */
+  .sketch {
+    border: 2px solid var(--ink);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  }
+  .sketch-alt {
+    border: 2px solid var(--ink);
+    border-radius: 15px 225px 15px 255px / 225px 15px 255px 15px;
+  }
+  .sketch-soft {
+    border: 1.5px solid var(--ink);
+    border-radius: 12px 6px 14px 8px / 8px 14px 6px 12px;
+  }
+
+  /* Tiny imperfections — nudge things off the grid by a hair. */
+  .tilt-1 { transform: rotate(-1.2deg); }
+  .tilt-2 { transform: rotate(0.8deg); }
+  .tilt-3 { transform: rotate(-0.5deg); }
+
+  /* Underline drawn by hand. */
+  .hand-underline {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='12' viewBox='0 0 200 12'%3E%3Cpath d='M3 7 C 40 3, 80 10, 120 5 S 180 4, 197 7' fill='none' stroke='%233d3d3d' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 100% 0.5em;
+    padding-bottom: 0.18em;
+  }
+
+  @keyframes unlock-pop {
+    0% { transform: scale(0.97); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .animate-unlock {
+    animation: unlock-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
