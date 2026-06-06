@@ -11,8 +11,8 @@ const hand = Shantell_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://leetlock.app'),
-  title: 'LeetLock — Earn your distractions',
+  metadataBase: new URL('https://leetmeow.app'),
+  title: 'LeetMeow — Earn your distractions',
   description:
     'A Chrome extension for programmers. Every blocked site costs one coding problem. Solve it, earn timed access. Fail, the tab closes.',
 };

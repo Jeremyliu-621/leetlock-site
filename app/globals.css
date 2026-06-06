@@ -72,3 +72,76 @@
     animation: unlock-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 }
+
+/* ── Embedded LeetMeow editor demo ──────────────────────────────────────────
+   The product window mirrors the real /leet extension exactly. It scopes the
+   extension's *light-theme* design tokens (--ll-*) and its own type stack so it
+   renders identically to the shipped app, independent of the marketing site's
+   cream/charcoal palette and Shantell Sans body font. */
+.ll-editor {
+  --ll-bg: #f0f0f0;
+  --ll-surface: #ffffff;
+  --ll-surface-2: #fafafa;
+  --ll-border: #e0e0e0;
+  --ll-border-strong: #cccccc;
+  --ll-text: #0a0a0a;
+  --ll-muted: #555555;
+  --ll-faint: #606060;
+  --ll-accent: #0a0a0a;
+  --ll-on-accent: #ffffff;
+  --ll-brand: #6d5ae0;
+  --ll-success: #1aa34a;
+  --ll-success-bg: rgba(26, 163, 74, 0.10);
+  --ll-error: #d33a36;
+  --ll-error-bg: rgba(211, 58, 54, 0.10);
+  --ll-warning: #c77700;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.ll-editor .ll-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.ll-editor .scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ll-border-strong) transparent;
+}
+.ll-editor .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.ll-editor .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.ll-editor .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--ll-border-strong);
+  border-radius: 3px;
+}
+.ll-editor .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: var(--ll-muted); }
+
+/* Readable prose for the legal pages (privacy / terms). Tailwind's preflight
+   strips heading and list styling, so the long-form documents restore it in
+   one place here. */
+@layer components {
+  .legal {
+    @apply text-[16px] leading-relaxed text-ink-soft;
+  }
+  .legal h2 {
+    @apply mt-12 mb-3 text-[1.4rem] font-extrabold tracking-tight text-ink;
+  }
+  .legal h3 {
+    @apply mt-7 mb-2 text-[1.1rem] font-bold text-ink;
+  }
+  .legal p {
+    @apply my-4;
+  }
+  .legal ul {
+    @apply my-4 list-disc space-y-2 pl-6;
+  }
+  .legal li {
+    @apply pl-1;
+  }
+  .legal a {
+    @apply font-semibold text-ink underline underline-offset-2 hover:text-ink-soft;
+  }
+  .legal strong {
+    @apply font-bold text-ink;
+  }
+  .legal code {
+    @apply rounded px-1.5 py-0.5 font-mono text-[13px] text-ink;
+    background-color: rgba(61, 61, 61, 0.1);
+  }
+}

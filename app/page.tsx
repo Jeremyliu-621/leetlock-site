@@ -1,5 +1,6 @@
 import { Nav } from './components/nav';
 import { Challenge } from './components/challenge';
+import { Footer } from './components/footer';
 
 const GITHUB_URL = 'https://github.com/Jeremyliu-621/leet';
 
@@ -29,7 +30,7 @@ function Hero() {
               rel="noopener noreferrer"
               className="sketch inline-flex h-11 items-center bg-ink px-6 text-[15px] font-bold text-bg transition-transform hover:-translate-y-0.5"
             >
-              Get LeetLock →
+              Get LeetMeow →
             </a>
             <a
               href={GITHUB_URL}
@@ -103,7 +104,7 @@ function CTA() {
               rel="noopener noreferrer"
               className="sketch inline-flex h-12 items-center bg-ink px-7 text-[16px] font-bold text-bg transition-transform hover:-translate-y-0.5"
             >
-              Get LeetLock →
+              Get LeetMeow →
             </a>
           </div>
           <p className="mt-5 font-mono text-[12px] text-faint">
@@ -112,29 +113,6 @@ function CTA() {
         </div>
       </div>
     </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="mt-20 px-6 py-8">
-      <div className="mx-auto flex max-w-page items-center justify-between border-t border-line pt-6">
-        <div className="flex items-center gap-2">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/leetmeow.png" alt="" className="h-6 w-6" />
-          <span className="font-bold text-ink">LeetLock</span>
-          <span className="text-muted">· MIT © 2026</span>
-        </div>
-        <a
-          href={GITHUB_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-[15px] text-muted transition-colors hover:text-ink"
-        >
-          GitHub →
-        </a>
-      </div>
-    </footer>
   );
 }
 

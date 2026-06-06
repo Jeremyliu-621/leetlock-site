@@ -16,22 +16,22 @@ export function Nav() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-bg/85 backdrop-blur-md transition-colors ${
+      className={`fixed inset-x-0 top-0 z-50 bg-bg/85 px-6 backdrop-blur-md transition-colors ${
         scrolled ? 'border-b border-line' : 'border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-12 max-w-page items-center justify-between px-6">
+      <div className="mx-auto flex h-12 max-w-page items-center justify-between">
         <a href="#top" className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/leetmeow.png"
-            alt="LeetLock"
+            alt="LeetMeow"
             width={26}
             height={26}
             className="h-[26px] w-[26px]"
           />
           <span className="text-[17px] font-bold leading-none tracking-tight text-ink">
-            LeetLock
+            LeetMeow
           </span>
         </a>
 
@@ -50,7 +50,7 @@ export function Nav() {
             rel="noopener noreferrer"
             className="sketch-soft inline-flex h-8 items-center bg-ink px-4 text-[14px] font-semibold text-bg transition-transform hover:-translate-y-px"
           >
-            Get LeetLock
+            Get LeetMeow
           </a>
         </div>
       </div>

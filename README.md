@@ -1,6 +1,6 @@
-# leetlock-site
+# leetmeow-site
 
-Marketing website for [LeetLock](https://github.com/Jeremyliu-621/leet) — a Chrome extension that gates distracting sites behind coding-interview problems.
+Marketing website for [LeetMeow](https://github.com/Jeremyliu-621/leet) — a Chrome extension that gates distracting sites behind coding-interview problems.
 
 Built with Next.js 15 (App Router), React 19, TypeScript, and Tailwind CSS. Configured for static export (`output: 'export'`).
 

@@ -1,4 +1,4 @@
-// Real problems pulled from the LeetLock bank (github.com/Jeremyliu-621/leet, MIT).
+// Real problems pulled from the LeetMeow bank (github.com/Jeremyliu-621/leet, MIT).
 // Starter code is reduced to a solvable stub so the hero gate is actually playable.
 
 export interface Example {
