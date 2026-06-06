@@ -7,24 +7,22 @@ function Hero() {
   return (
     <section id="top" className="px-6 pt-24 sm:pt-28">
       <div className="mx-auto max-w-page">
-        <div className="max-w-[680px]">
-          <h1 className="flex items-center gap-3 text-[clamp(2.1rem,4.6vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.01em] text-ink">
+        <div className="mx-auto max-w-[680px] text-center">
+          <h1 className="text-[clamp(2.1rem,4.6vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.01em] text-ink">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/leetmeow.png"
               alt=""
-              className="tilt-1 h-[1.15em] w-[1.15em] shrink-0"
+              className="tilt-1 mr-1 inline-block h-[0.9em] w-auto align-[-0.12em]"
             />
-            <span>
-              Earn your <span className="hand-underline">distractions</span>.
-            </span>
+            Earn your <span className="hand-underline">distractions</span>.
           </h1>
 
-          <p className="mt-4 max-w-[480px] text-[16px] leading-relaxed text-muted">
+          <p className="mx-auto mt-4 text-[19px] leading-relaxed text-ink-soft sm:whitespace-nowrap">
             LeetMeow blocks sites until you do a LeetMeow question first.
           </p>
 
-          <div className="mt-7 flex items-center gap-4">
+          <div className="mt-7 flex items-center justify-center gap-4">
             <a
               href={GITHUB_URL}
               target="_blank"
