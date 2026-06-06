@@ -17,79 +17,83 @@ const CodeMirror = dynamic(() => import('@uiw/react-codemirror'), {
   ),
 });
 
-// ── CodeMirror theme — a 1:1 port of the extension's leetmeowEditorThemeLight ──
+// ── CodeMirror theme — warm "Paper" surface, tuned to match the site ─────────
+// Editor surface follows the Paper theme's card tone (cream, not stark white)
+// so the editor blends into the warm window instead of cutting a white hole.
 
-const cmThemeLight = EditorView.theme(
+const cmThemePaper = EditorView.theme(
   {
     '&': {
-      backgroundColor: '#ffffff',
-      color: '#0A0A0A',
+      backgroundColor: '#fdfaf4',
+      color: '#3a352e',
       height: '100%',
       fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
     },
     '.cm-scroller': { overflow: 'auto', fontFamily: 'inherit', lineHeight: '1.65' },
-    '.cm-content': { padding: '12px 16px', caretColor: '#0A0A0A', fontSize: '13px' },
+    '.cm-content': { padding: '12px 16px', caretColor: '#3a352e', fontSize: '13px' },
     '.cm-line': { paddingLeft: '2px', paddingRight: '0' },
     '.cm-cursor, .cm-dropCursor': {
-      borderLeftColor: '#0A0A0A',
+      borderLeftColor: '#3a352e',
       borderLeftWidth: '2px',
       marginLeft: '-1px',
     },
     '.cm-cursorLayer': { zIndex: '5' },
     '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': {
-      backgroundColor: '#cfe0ff',
+      backgroundColor: '#e7dcc6',
     },
     '.cm-gutters': {
-      backgroundColor: '#ffffff',
-      borderRight: '1px solid #e0e0e0',
-      color: '#888888',
+      backgroundColor: '#fdfaf4',
+      borderRight: '1px solid #ddd6ca',
+      color: '#a8a08f',
       userSelect: 'none',
     },
     '.cm-gutter.cm-lineNumbers .cm-gutterElement': { padding: '0 12px 0 8px', minWidth: '36px' },
-    '.cm-activeLineGutter': { backgroundColor: '#f0f0f0', color: '#555555' },
-    '.cm-activeLine': { backgroundColor: 'rgba(0, 0, 0, 0.045)' },
+    '.cm-activeLineGutter': { backgroundColor: '#f0ebe2', color: '#6e6860' },
+    '.cm-activeLine': { backgroundColor: 'rgba(58, 53, 46, 0.05)' },
     '.cm-matchingBracket': {
-      backgroundColor: 'rgba(0, 0, 0, 0.06) !important',
-      outline: '1px solid #cccccc',
+      backgroundColor: 'rgba(58, 53, 46, 0.08) !important',
+      outline: '1px solid #c4baa8',
       borderRadius: '2px',
-      color: '#0A0A0A',
+      color: '#3a352e',
     },
-    '&.cm-focused': { outline: '1px solid #e0e0e0', outlineOffset: '-1px' },
+    '&.cm-focused': { outline: '1px solid #ddd6ca', outlineOffset: '-1px' },
     '.cm-scroller::-webkit-scrollbar': { width: '6px', height: '6px' },
-    '.cm-scroller::-webkit-scrollbar-track': { background: '#ffffff' },
-    '.cm-scroller::-webkit-scrollbar-thumb': { background: '#cccccc', borderRadius: '3px' },
-    '.cm-scroller::-webkit-scrollbar-thumb:hover': { background: '#888888' },
+    '.cm-scroller::-webkit-scrollbar-track': { background: '#fdfaf4' },
+    '.cm-scroller::-webkit-scrollbar-thumb': { background: '#c4baa8', borderRadius: '3px' },
+    '.cm-scroller::-webkit-scrollbar-thumb:hover': { background: '#a8a08f' },
   },
   { dark: false },
 );
 
-const cmHighlightLight = HighlightStyle.define([
-  { tag: tags.keyword, color: '#AF00DB' },
-  { tag: tags.controlKeyword, color: '#AF00DB' },
-  { tag: tags.standard(tags.name), color: '#267F99' },
-  { tag: tags.function(tags.variableName), color: '#795E26' },
-  { tag: tags.function(tags.name), color: '#795E26' },
-  { tag: tags.variableName, color: '#001080' },
-  { tag: tags.propertyName, color: '#001080' },
-  { tag: tags.string, color: '#A31515' },
-  { tag: tags.special(tags.string), color: '#A31515' },
-  { tag: tags.number, color: '#098658' },
-  { tag: tags.bool, color: '#0000FF' },
-  { tag: tags.null, color: '#0000FF' },
-  { tag: tags.comment, color: '#008000', fontStyle: 'italic' },
-  { tag: tags.lineComment, color: '#008000', fontStyle: 'italic' },
-  { tag: tags.blockComment, color: '#008000', fontStyle: 'italic' },
-  { tag: tags.operator, color: '#0A0A0A' },
-  { tag: tags.punctuation, color: '#0A0A0A' },
-  { tag: tags.bracket, color: '#0A0A0A' },
-  { tag: tags.paren, color: '#0A0A0A' },
-  { tag: tags.typeName, color: '#267F99' },
-  { tag: tags.definition(tags.name), color: '#001080', fontWeight: '600' },
-  { tag: tags.className, color: '#267F99' },
-  { tag: tags.escape, color: '#EE0000' },
+// Warm, earthy syntax palette (Gruvbox-light inspired) — reads as code while
+// staying in the paper/charcoal world rather than VS Code's cool purples/blues.
+const cmHighlightPaper = HighlightStyle.define([
+  { tag: tags.keyword, color: '#9d0006' },
+  { tag: tags.controlKeyword, color: '#9d0006' },
+  { tag: tags.standard(tags.name), color: '#427b58' },
+  { tag: tags.function(tags.variableName), color: '#b57614' },
+  { tag: tags.function(tags.name), color: '#b57614' },
+  { tag: tags.variableName, color: '#3a352e' },
+  { tag: tags.propertyName, color: '#427b58' },
+  { tag: tags.string, color: '#79740e' },
+  { tag: tags.special(tags.string), color: '#79740e' },
+  { tag: tags.number, color: '#8f3f71' },
+  { tag: tags.bool, color: '#8f3f71' },
+  { tag: tags.null, color: '#8f3f71' },
+  { tag: tags.comment, color: '#a89984', fontStyle: 'italic' },
+  { tag: tags.lineComment, color: '#a89984', fontStyle: 'italic' },
+  { tag: tags.blockComment, color: '#a89984', fontStyle: 'italic' },
+  { tag: tags.operator, color: '#3a352e' },
+  { tag: tags.punctuation, color: '#3a352e' },
+  { tag: tags.bracket, color: '#3a352e' },
+  { tag: tags.paren, color: '#3a352e' },
+  { tag: tags.typeName, color: '#b57614' },
+  { tag: tags.definition(tags.name), color: '#3a352e', fontWeight: '600' },
+  { tag: tags.className, color: '#b57614' },
+  { tag: tags.escape, color: '#af3a03' },
 ]);
 
-const cmExtensions = [javascript(), cmThemeLight, syntaxHighlighting(cmHighlightLight)];
+const cmExtensions = [javascript(), cmThemePaper, syntaxHighlighting(cmHighlightPaper)];
 
 // ── tiny markdown (problem description) ─────────────────────────────────────
 
@@ -745,7 +749,7 @@ export function Challenge() {
   );
 
   return (
-    <div className="ll-editor overflow-hidden rounded-2xl border border-[#e4ded2] shadow-[0_30px_80px_-32px_rgba(61,61,61,0.4)]">
+    <div className="ll-editor overflow-hidden rounded-2xl border-2 border-[#3d3d3d] shadow-[0_30px_80px_-32px_rgba(61,61,61,0.4)]">
       <div className="flex h-[560px] flex-col overflow-hidden bg-[var(--ll-bg)] text-[var(--ll-text)] sm:h-[620px] lg:h-[680px]">
         <TopBar
           onRun={() => execute('run')}

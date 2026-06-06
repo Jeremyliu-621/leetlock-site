@@ -108,14 +108,25 @@ export default function TermsPage() {
             arising out of your use of (or inability to use) the Service.
           </p>
 
-          <h2>9. Changes</h2>
+          <h2>9. Governing law</h2>
+          <p>
+            LeetMeow is available to people anywhere in the world. These Terms are
+            governed by the laws of the Province of Ontario and the federal laws of
+            Canada that apply there, without regard to conflict-of-law rules, and
+            the courts located in Ontario will have jurisdiction over any dispute —
+            except where the mandatory consumer-protection laws of your own country
+            or region give you rights that cannot be waived, which continue to
+            apply to you.
+          </p>
+
+          <h2>10. Changes</h2>
           <p>
             We may update the Service and these Terms over time. When we do, we’ll
             update the “last updated” date above. Continuing to use the Service
             after changes take effect means you accept the revised Terms.
           </p>
 
-          <h2>10. Contact</h2>
+          <h2>11. Contact</h2>
           <p>
             Questions about these Terms? Reach us at{' '}
             <a href="mailto:jeremyliu621@gmail.com">jeremyliu621@gmail.com</a> or{' '}

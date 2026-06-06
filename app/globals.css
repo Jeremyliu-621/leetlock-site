@@ -74,27 +74,28 @@
 }
 
 /* ── Embedded LeetMeow editor demo ──────────────────────────────────────────
-   The product window mirrors the real /leet extension exactly. It scopes the
-   extension's *light-theme* design tokens (--ll-*) and its own type stack so it
-   renders identically to the shipped app, independent of the marketing site's
-   cream/charcoal palette and Shantell Sans body font. */
+   The product window mirrors the real /leet extension. It scopes the
+   extension's shipped *Paper* theme tokens (--ll-*) — warm cream surfaces with
+   charcoal-brown ink — so the demo reads as one cohesive surface with the
+   hand-drawn paper/charcoal marketing site, independent of the site's Shantell
+   Sans body font. */
 .ll-editor {
-  --ll-bg: #f0f0f0;
-  --ll-surface: #ffffff;
-  --ll-surface-2: #fafafa;
-  --ll-border: #e0e0e0;
-  --ll-border-strong: #cccccc;
-  --ll-text: #0a0a0a;
-  --ll-muted: #555555;
-  --ll-faint: #606060;
-  --ll-accent: #0a0a0a;
-  --ll-on-accent: #ffffff;
-  --ll-brand: #6d5ae0;
-  --ll-success: #1aa34a;
-  --ll-success-bg: rgba(26, 163, 74, 0.10);
-  --ll-error: #d33a36;
-  --ll-error-bg: rgba(211, 58, 54, 0.10);
-  --ll-warning: #c77700;
+  --ll-bg: #f5f0e8;
+  --ll-surface: #fdfaf4;
+  --ll-surface-2: #f0ebe2;
+  --ll-border: #ddd6ca;
+  --ll-border-strong: #c4baa8;
+  --ll-text: #3a352e;
+  --ll-muted: #6e6860;
+  --ll-faint: #8a8478;
+  --ll-accent: #3a352e;
+  --ll-on-accent: #f5f0e8;
+  --ll-brand: #7a6a50;
+  --ll-success: #1a8040;
+  --ll-success-bg: rgba(26, 128, 64, 0.10);
+  --ll-error: #b03030;
+  --ll-error-bg: rgba(176, 48, 48, 0.10);
+  --ll-warning: #9a7000;
   font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 .ll-editor .ll-mono {
