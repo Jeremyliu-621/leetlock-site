@@ -75,11 +75,31 @@
 
 /* ── Embedded LeetMeow editor demo ──────────────────────────────────────────
    The product window mirrors the real /leet extension. It scopes the
-   extension's shipped *Paper* theme tokens (--ll-*) — warm cream surfaces with
-   charcoal-brown ink — so the demo reads as one cohesive surface with the
-   hand-drawn paper/charcoal marketing site, independent of the site's Shantell
-   Sans body font. */
+   extension's shipped *LeetMeow* theme tokens (--ll-*) — charcoal ink on warm
+   paper with white panels — so the demo matches the leetmeow theme exactly,
+   independent of the site's Shantell Sans body font. */
 .ll-editor {
+  --ll-bg: #fbfaf6;
+  --ll-surface: #ffffff;
+  --ll-surface-2: #f4f0e8;
+  --ll-border: #e4ded2;
+  --ll-border-strong: #d0c8b8;
+  --ll-text: #2c2a28;
+  --ll-muted: #6f6a64;
+  --ll-faint: #a39d94;
+  --ll-accent: #3d3d3d;
+  --ll-on-accent: #fbfaf6;
+  --ll-brand: #3d3d3d;
+  --ll-success: #4a7c59;
+  --ll-success-bg: rgba(74, 124, 89, 0.12);
+  --ll-error: #b3503e;
+  --ll-error-bg: rgba(179, 80, 62, 0.12);
+  --ll-warning: #b0822f;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+/* Paper variant — the warm cream palette, kept for the "How it works" step
+   graphics so they stay as they were, independent of the hero's leetmeow look. */
+.ll-editor.ll-paper {
   --ll-bg: #f5f0e8;
   --ll-surface: #fdfaf4;
   --ll-surface-2: #f0ebe2;
@@ -96,7 +116,6 @@
   --ll-error: #b03030;
   --ll-error-bg: rgba(176, 48, 48, 0.10);
   --ll-warning: #9a7000;
-  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 .ll-editor .ll-mono {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;

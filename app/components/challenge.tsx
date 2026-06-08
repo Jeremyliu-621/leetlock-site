@@ -4,8 +4,7 @@ import { useCallback, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { javascript } from '@codemirror/lang-javascript';
 import { EditorView } from '@codemirror/view';
-import { HighlightStyle, syntaxHighlighting } from '@codemirror/language';
-import { tags } from '@lezer/highlight';
+import { defaultHighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { PROBLEMS, runProblem, fmt, type Problem, type RunOutcome } from '../lib/problems';
 
 const CodeMirror = dynamic(() => import('@uiw/react-codemirror'), {
@@ -17,83 +16,53 @@ const CodeMirror = dynamic(() => import('@uiw/react-codemirror'), {
   ),
 });
 
-// ── CodeMirror theme — warm "Paper" surface, tuned to match the site ─────────
-// Editor surface follows the Paper theme's card tone (cream, not stark white)
-// so the editor blends into the warm window instead of cutting a white hole.
+// ── CodeMirror theme — the LeetMeow editor: white surface, charcoal ink ──────
+// White panel + #2c2a28 ink + a #c4bdb1 gutter, with CodeMirror's default light
+// syntax colors (purple keywords, blue defs, brown comments) — the exact look
+// from the first build, matching the `leetmeow` extension theme.
 
-const cmThemePaper = EditorView.theme(
+const cmThemeLeetmeow = EditorView.theme(
   {
     '&': {
-      backgroundColor: '#fdfaf4',
-      color: '#3a352e',
+      backgroundColor: '#ffffff',
+      color: '#2c2a28',
       height: '100%',
-      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
+      fontFamily: 'var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
     },
     '.cm-scroller': { overflow: 'auto', fontFamily: 'inherit', lineHeight: '1.65' },
-    '.cm-content': { padding: '12px 16px', caretColor: '#3a352e', fontSize: '13px' },
+    '.cm-content': { padding: '12px 16px', caretColor: '#3d3d3d', fontSize: '13px' },
     '.cm-line': { paddingLeft: '2px', paddingRight: '0' },
     '.cm-cursor, .cm-dropCursor': {
-      borderLeftColor: '#3a352e',
+      borderLeftColor: '#3d3d3d',
       borderLeftWidth: '2px',
       marginLeft: '-1px',
     },
     '.cm-cursorLayer': { zIndex: '5' },
-    '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, .cm-content ::selection': {
-      backgroundColor: '#e7dcc6',
-    },
     '.cm-gutters': {
-      backgroundColor: '#fdfaf4',
-      borderRight: '1px solid #ddd6ca',
-      color: '#a8a08f',
+      backgroundColor: '#ffffff',
+      border: 'none',
+      color: '#c4bdb1',
       userSelect: 'none',
     },
     '.cm-gutter.cm-lineNumbers .cm-gutterElement': { padding: '0 12px 0 8px', minWidth: '36px' },
-    '.cm-activeLineGutter': { backgroundColor: '#f0ebe2', color: '#6e6860' },
-    '.cm-activeLine': { backgroundColor: 'rgba(58, 53, 46, 0.05)' },
+    '.cm-activeLineGutter': { backgroundColor: 'transparent', color: '#9c958a' },
+    '.cm-activeLine': { backgroundColor: 'rgba(61, 61, 61, 0.035)' },
     '.cm-matchingBracket': {
-      backgroundColor: 'rgba(58, 53, 46, 0.08) !important',
-      outline: '1px solid #c4baa8',
+      backgroundColor: 'rgba(61, 61, 61, 0.08) !important',
+      outline: '1px solid #d0c8b8',
       borderRadius: '2px',
-      color: '#3a352e',
+      color: '#2c2a28',
     },
-    '&.cm-focused': { outline: '1px solid #ddd6ca', outlineOffset: '-1px' },
+    '&.cm-focused': { outline: 'none' },
     '.cm-scroller::-webkit-scrollbar': { width: '6px', height: '6px' },
-    '.cm-scroller::-webkit-scrollbar-track': { background: '#fdfaf4' },
-    '.cm-scroller::-webkit-scrollbar-thumb': { background: '#c4baa8', borderRadius: '3px' },
-    '.cm-scroller::-webkit-scrollbar-thumb:hover': { background: '#a8a08f' },
+    '.cm-scroller::-webkit-scrollbar-track': { background: '#ffffff' },
+    '.cm-scroller::-webkit-scrollbar-thumb': { background: '#d0c8b8', borderRadius: '3px' },
+    '.cm-scroller::-webkit-scrollbar-thumb:hover': { background: '#a39d94' },
   },
   { dark: false },
 );
 
-// Warm, earthy syntax palette (Gruvbox-light inspired) — reads as code while
-// staying in the paper/charcoal world rather than VS Code's cool purples/blues.
-const cmHighlightPaper = HighlightStyle.define([
-  { tag: tags.keyword, color: '#9d0006' },
-  { tag: tags.controlKeyword, color: '#9d0006' },
-  { tag: tags.standard(tags.name), color: '#427b58' },
-  { tag: tags.function(tags.variableName), color: '#b57614' },
-  { tag: tags.function(tags.name), color: '#b57614' },
-  { tag: tags.variableName, color: '#3a352e' },
-  { tag: tags.propertyName, color: '#427b58' },
-  { tag: tags.string, color: '#79740e' },
-  { tag: tags.special(tags.string), color: '#79740e' },
-  { tag: tags.number, color: '#8f3f71' },
-  { tag: tags.bool, color: '#8f3f71' },
-  { tag: tags.null, color: '#8f3f71' },
-  { tag: tags.comment, color: '#a89984', fontStyle: 'italic' },
-  { tag: tags.lineComment, color: '#a89984', fontStyle: 'italic' },
-  { tag: tags.blockComment, color: '#a89984', fontStyle: 'italic' },
-  { tag: tags.operator, color: '#3a352e' },
-  { tag: tags.punctuation, color: '#3a352e' },
-  { tag: tags.bracket, color: '#3a352e' },
-  { tag: tags.paren, color: '#3a352e' },
-  { tag: tags.typeName, color: '#b57614' },
-  { tag: tags.definition(tags.name), color: '#3a352e', fontWeight: '600' },
-  { tag: tags.className, color: '#b57614' },
-  { tag: tags.escape, color: '#af3a03' },
-]);
-
-const cmExtensions = [javascript(), cmThemePaper, syntaxHighlighting(cmHighlightPaper)];
+const cmExtensions = [javascript(), cmThemeLeetmeow, syntaxHighlighting(defaultHighlightStyle)];
 
 // ── tiny markdown (problem description) ─────────────────────────────────────
 

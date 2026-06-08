@@ -1,6 +1,7 @@
 import { Nav } from './components/nav';
 import { Challenge } from './components/challenge';
 import { Footer } from './components/footer';
+import { BlockGraphic, SolveGraphic, UnlockGraphic } from './components/how-graphics';
 
 const GITHUB_URL = 'https://github.com/Jeremyliu-621/leet';
 
@@ -54,9 +55,9 @@ function Hero() {
 
 function HowItWorks() {
   const steps = [
-    { n: '1', t: 'Block', d: 'Add the sites that eat your day.', cls: 'sketch tilt-3' },
-    { n: '2', t: 'Solve', d: 'Each visit costs one coding problem.', cls: 'sketch-alt' },
-    { n: '3', t: 'Unlock', d: 'Pass the tests, earn timed access.', cls: 'sketch tilt-2' },
+    { n: '1', t: 'Block', d: 'Add the sites that eat your day.', cls: 'sketch tilt-3', g: <BlockGraphic /> },
+    { n: '2', t: 'Solve', d: 'Each visit costs one coding problem.', cls: 'sketch-alt', g: <SolveGraphic /> },
+    { n: '3', t: 'Unlock', d: 'Pass the tests, earn timed access.', cls: 'sketch tilt-2', g: <UnlockGraphic /> },
   ] as const;
 
   return (
@@ -65,9 +66,9 @@ function HowItWorks() {
         <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-extrabold tracking-tight text-ink">
           How it works
         </h2>
-        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+        <div className="mt-8 grid items-stretch gap-6 sm:grid-cols-3">
           {steps.map((s) => (
-            <div key={s.n} className={`${s.cls} bg-paper p-6`}>
+            <div key={s.n} className={`${s.cls} flex flex-col bg-paper p-6`}>
               <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink text-[16px] font-extrabold text-ink">
                 {s.n}
               </div>
@@ -75,6 +76,7 @@ function HowItWorks() {
               <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
                 {s.d}
               </p>
+              <div className="mt-5 flex-1">{s.g}</div>
             </div>
           ))}
         </div>
