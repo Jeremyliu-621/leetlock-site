@@ -8,7 +8,7 @@ future edits don't require reverse-engineering the `step()` chain.
 | t (s) | Phase | What happens |
 |------:|-------------|--------------|
 | 0.0 | `boot` | Browser open on a calm tasks page, one tab. Cursor idle right. |
-| 1.5 | `zoomTabs` | Camera scales to 1.34 toward the tab strip (origin `0% 0%`). Cursor heads to `+`. |
+| 1.5 | `zoomTabs` | Camera scales to 1.7 toward the tab strip (origin `0% 0%`). Cursor heads to `+`. |
 | 3.0 | `newTab` | Click ripple on `+`; "New Tab" slides open (`animate-tab-open`); omnibox focused. |
 | 3.95–5.6 | `newTab` | Cursor to omnibox, click, `youtube.com` typed at 125 ms/char with blinking caret. |
 | 6.2 | — | Enter: loading bar, camera zooms back out wide. |

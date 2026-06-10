@@ -245,7 +245,7 @@ export function BrowserDemo() {
     step(1500, () => {
       setPhase('zoomTabs');
       setCamera('tabs');
-      setCursor({ x: 22, y: 4.5 });
+      setCursor({ x: 20, y: 4.5 });
     });
 
     // click "+" → a new tab slides open
@@ -305,7 +305,7 @@ export function BrowserDemo() {
 
     // the "Are you sure?" gate
     step(1600, () => setPhase('confirm'));
-    step(1500, () => setCursor({ x: 50, y: 86 }));
+    step(1500, () => setCursor({ x: 50, y: 76 }));
     step(950, () => {
       click();
       setLinkPressed(true);
@@ -336,7 +336,7 @@ export function BrowserDemo() {
 
   const cameraStyle =
     camera === 'tabs'
-      ? { transform: 'scale(1.34)', transformOrigin: '0% 0%' }
+      ? { transform: 'scale(1.7)', transformOrigin: '0% 0%' }
       : { transform: 'scale(1)', transformOrigin: '50% 0%' };
 
   return (
