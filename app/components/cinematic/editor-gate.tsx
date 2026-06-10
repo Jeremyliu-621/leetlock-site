@@ -67,13 +67,13 @@ function RunActions({ running }: { running: boolean }) {
 function TopBar({ running }: { running: boolean }) {
   return (
     <header className="relative flex h-11 shrink-0 items-center justify-between px-5">
-      <div className="pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 justify-center sm:flex">
+      <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center">
         <RunActions running={running} />
       </div>
       <span
         role="img"
         aria-label="LeetMeow"
-        className="inline-block h-6 w-[84px] select-none"
+        className="hidden h-6 w-[84px] select-none sm:inline-block"
         style={{
           backgroundColor: 'var(--ll-text)',
           WebkitMaskImage: 'url(/brand/leetmeowtextright.png)',
@@ -215,7 +215,7 @@ function Terminal({ phase, revealed }: { phase: GatePhase; revealed: number }) {
           </span>
         </div>
       </div>
-      <div ref={bodyRef} className="scrollbar-thin overflow-y-auto bg-[var(--ll-surface)] px-3 py-2.5 ll-mono text-xs leading-relaxed" style={{ height: '168px' }}>
+      <div ref={bodyRef} className="scrollbar-thin h-[120px] overflow-y-auto bg-[var(--ll-surface)] px-3 py-2.5 ll-mono text-xs leading-relaxed sm:h-[168px]">
         {phase === 'intercept' || phase === 'code' ? (
           <div className="text-[var(--ll-faint)]">
             <span className="mr-1">$</span> Run your code to see output here
@@ -291,7 +291,7 @@ export function EditorGate({
       <div className="flex h-full flex-col">
         <TopBar running={phase === 'running'} />
         <main className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden px-1.5 pb-1.5 lg:flex-row lg:gap-0">
-          <div className="flex flex-col overflow-hidden rounded-xl border border-[var(--ll-border)] bg-[var(--ll-surface)] max-lg:max-h-[34%] lg:w-[40%]">
+          <div className="flex flex-col overflow-hidden rounded-xl border border-[var(--ll-border)] bg-[var(--ll-surface)] max-lg:max-h-[24%] lg:w-[40%]">
             <ProblemPanel />
           </div>
           <div className="hidden w-2 shrink-0 items-center justify-center lg:flex" aria-hidden="true">

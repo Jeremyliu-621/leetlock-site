@@ -432,7 +432,7 @@ export function BrowserDemo() {
         </div>
 
         {/* ── Viewport ── */}
-        <div className="relative h-[440px] overflow-hidden bg-white sm:h-[520px] lg:h-[560px]">
+        <div className="relative h-[520px] overflow-hidden bg-white lg:h-[560px]">
           {(phase === 'boot' || phase === 'zoomTabs') && <StartPage />}
           {phase === 'newTab' && <NewTabPage loading={urlLoading} />}
           {gatePhase && <EditorGate phase={gatePhase} code={code} revealed={revealed} linkPressed={linkPressed} />}
