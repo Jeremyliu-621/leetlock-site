@@ -201,9 +201,12 @@ export function BrowserDemo() {
   const [urlLoading, setUrlLoading] = useState(false);
   const [code, setCode] = useState('');
   const [revealed, setRevealed] = useState(0);
-  const [linkPressed, setLinkPressed] = useState(false);
   const [cursor, setCursor] = useState({ x: 86, y: 52 });
   const [clickKey, setClickKey] = useState(0);
+
+  // Patch the film's second tab (id 'b') — relabels as it navigates.
+  const patchTab = (changes: Partial<Tab>) =>
+    setTabs((prev) => prev.map((tb) => (tb.id === 'b' ? { ...tb, ...changes } : tb)));
 
   useEffect(() => {
     if (reduce) {
@@ -237,7 +240,6 @@ export function BrowserDemo() {
       setUrlLoading(false);
       setCode('');
       setRevealed(0);
-      setLinkPressed(false);
       setCursor({ x: 86, y: 52 });
     });
 
@@ -272,14 +274,14 @@ export function BrowserDemo() {
       setUrlLoading(true);
       setCamera('wide');
       setCursor({ x: 72, y: 40 });
-      setTabs((prev) => prev.map((tb) => (tb.id === 'b' ? { ...tb, label: 'youtube.com' } : tb)));
+      patchTab({ label: 'youtube.com' });
     });
 
     // …but before YouTube can render, the gate intercepts
     step(1150, () => {
       setUrlLoading(false);
       setPhase('intercept');
-      setTabs((prev) => prev.map((tb) => (tb.id === 'b' ? { ...tb, label: 'Locked', kind: 'locked' } : tb)));
+      patchTab({ label: 'Locked', kind: 'locked' });
     });
 
     // type the solution (with a corrected typo, baked into the frames)
@@ -310,14 +312,13 @@ export function BrowserDemo() {
     step(1500, () => setCursor({ x: 50, y: 76 }));
     step(950, () => {
       click();
-      setLinkPressed(true);
       setPhase('through');
     });
 
     // YouTube finally renders
     step(650, () => {
       setPhase('youtube');
-      setTabs((prev) => prev.map((tb) => (tb.id === 'b' ? { ...tb, label: 'YouTube', kind: 'youtube' } : tb)));
+      patchTab({ label: 'YouTube', kind: 'youtube' });
       setCursor({ x: 80, y: 60 });
     });
 
@@ -435,7 +436,7 @@ export function BrowserDemo() {
         <div className="relative h-[520px] overflow-hidden bg-white lg:h-[560px]">
           {(phase === 'boot' || phase === 'zoomTabs') && <StartPage />}
           {phase === 'newTab' && <NewTabPage loading={urlLoading} />}
-          {gatePhase && <EditorGate phase={gatePhase} code={code} revealed={revealed} linkPressed={linkPressed} />}
+          {gatePhase && <EditorGate phase={gatePhase} code={code} revealed={revealed} />}
           {phase === 'youtube' && (
             <div className="h-full animate-screen-pop">
               <YouTubeHome />

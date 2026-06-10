@@ -1,4 +1,6 @@
-import { useEffect, useRef } from 'react';
+'use client';
+
+import { memo, useEffect, useRef } from 'react';
 import { highlight } from './syntax';
 
 export type GatePhase = 'intercept' | 'code' | 'running' | 'accepted' | 'confirm' | 'through';
@@ -25,7 +27,7 @@ function Ear({ className = '' }: { className?: string }) {
 
 function Spinner() {
   return (
-    <svg className="h-3.5 w-3.5 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <svg className="h-3.5 w-3.5 motion-safe:animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" strokeOpacity="0.25" />
       <path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
     </svg>
@@ -64,7 +66,9 @@ function RunActions({ running }: { running: boolean }) {
   );
 }
 
-function TopBar({ running }: { running: boolean }) {
+// Static between phase changes — memoized so the ~230 per-keystroke renders
+// during the typing beat don't reconcile the whole bar.
+const TopBar = memo(function TopBar({ running }: { running: boolean }) {
   return (
     <header className="relative flex h-11 shrink-0 items-center justify-between px-5">
       <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center">
@@ -105,9 +109,9 @@ function TopBar({ running }: { running: boolean }) {
       </div>
     </header>
   );
-}
+});
 
-function ProblemPanel() {
+const ProblemPanel = memo(function ProblemPanel() {
   return (
     <div className="scrollbar-thin flex h-full flex-col overflow-y-auto">
       <div className="px-5 pb-8 pt-5">
@@ -156,7 +160,7 @@ function ProblemPanel() {
       </div>
     </div>
   );
-}
+});
 
 function Editor({ code, caret }: { code: string; caret: boolean }) {
   const lineCount = Math.max(code.split('\n').length, 11);
@@ -279,12 +283,10 @@ export function EditorGate({
   phase,
   code,
   revealed,
-  linkPressed,
 }: {
   phase: GatePhase;
   code: string;
   revealed: number;
-  linkPressed: boolean;
 }) {
   return (
     <div className="ll-editor relative h-full overflow-hidden bg-[var(--ll-bg)] text-[var(--ll-text)]">
@@ -303,7 +305,7 @@ export function EditorGate({
           </div>
         </main>
       </div>
-      {(phase === 'confirm' || phase === 'through') && <ConfirmGate pressed={linkPressed} />}
+      {(phase === 'confirm' || phase === 'through') && <ConfirmGate pressed={phase === 'through'} />}
     </div>
   );
 }
