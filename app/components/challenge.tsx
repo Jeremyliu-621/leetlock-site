@@ -600,10 +600,7 @@ function Terminal({
       </div>
 
       {/* Body */}
-      <div
-        className="scrollbar-thin overflow-y-auto bg-[var(--ll-surface)] ll-mono text-xs leading-relaxed"
-        style={{ height: '200px' }}
-      >
+      <div className="scrollbar-thin h-[140px] overflow-y-auto bg-[var(--ll-surface)] ll-mono text-xs leading-relaxed sm:h-[200px]">
         {/* Output tab */}
         <div hidden={tab !== 'output'} className="space-y-1 p-3">
           {running && (
@@ -729,7 +726,7 @@ export function Challenge() {
 
         <main className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden px-1.5 pb-1.5 lg:flex-row lg:gap-0">
           {/* Problem panel card */}
-          <div className="flex flex-col overflow-hidden rounded-xl border border-[var(--ll-border)] bg-[var(--ll-surface)] max-lg:max-h-[40%] lg:w-[42%]">
+          <div className="flex flex-col overflow-hidden rounded-xl border border-[var(--ll-border)] bg-[var(--ll-surface)] max-lg:max-h-[26%] lg:w-[42%]">
             <ProblemPanel problem={problem} />
           </div>
 
