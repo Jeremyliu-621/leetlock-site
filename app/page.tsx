@@ -1,9 +1,14 @@
 import { Nav } from './components/nav';
 import { Challenge } from './components/challenge';
 import { Footer } from './components/footer';
+import { BrowserDemo } from './components/browser-demo';
+import { LockedScreen } from './components/cinematic/locked-screen';
 import { BlockGraphic, SolveGraphic, UnlockGraphic } from './components/how-graphics';
 
 const GITHUB_URL = 'https://github.com/Jeremyliu-621/leet';
+
+// Visual-first: the page is carried by recreated portions of the actual
+// extension. Copy is kept to single lines wherever possible.
 
 function Hero() {
   return (
@@ -19,10 +24,6 @@ function Hero() {
             />
             Earn your <span className="hand-underline">distractions</span>.
           </h1>
-
-          <p className="mx-auto mt-4 text-[19px] leading-relaxed text-ink-soft sm:whitespace-nowrap">
-            LeetMeow blocks sites until you do a LeetMeow question first.
-          </p>
 
           <div className="mt-7 flex items-center justify-center gap-4">
             <a
@@ -45,9 +46,12 @@ function Hero() {
         </div>
       </div>
 
-      {/* Full-width window */}
+      {/* The film: a browser tries to reach YouTube and meets the gate. */}
       <div className="mx-auto mt-12 max-w-page sm:mt-14">
-        <Challenge />
+        <BrowserDemo />
+        <p className="mt-4 text-center font-mono text-[12px] text-faint">
+          every blocked site costs one problem
+        </p>
       </div>
     </section>
   );
@@ -55,9 +59,9 @@ function Hero() {
 
 function HowItWorks() {
   const steps = [
-    { n: '1', t: 'Block', d: 'Add the sites that eat your day.', cls: 'sketch tilt-3', g: <BlockGraphic /> },
-    { n: '2', t: 'Solve', d: 'Each visit costs one coding problem.', cls: 'sketch-alt', g: <SolveGraphic /> },
-    { n: '3', t: 'Unlock', d: 'Pass the tests, earn timed access.', cls: 'sketch tilt-2', g: <UnlockGraphic /> },
+    { n: '1', t: 'Block', cls: 'sketch tilt-3', g: <BlockGraphic /> },
+    { n: '2', t: 'Solve', cls: 'sketch-alt', g: <SolveGraphic /> },
+    { n: '3', t: 'Unlock', cls: 'sketch tilt-2', g: <UnlockGraphic /> },
   ] as const;
 
   return (
@@ -69,16 +73,52 @@ function HowItWorks() {
         <div className="mt-8 grid items-stretch gap-6 sm:grid-cols-3">
           {steps.map((s) => (
             <div key={s.n} className={`${s.cls} flex flex-col bg-paper p-6`}>
-              <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink text-[16px] font-extrabold text-ink">
-                {s.n}
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-ink text-[16px] font-extrabold text-ink">
+                  {s.n}
+                </div>
+                <h3 className="text-xl font-bold text-ink">{s.t}</h3>
               </div>
-              <h3 className="mt-4 text-xl font-bold text-ink">{s.t}</h3>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
-                {s.d}
-              </p>
-              <div className="mt-5 flex-1">{s.g}</div>
+              <div className="mt-5 min-h-[180px] flex-1">{s.g}</div>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CalmSection() {
+  return (
+    <section className="px-6 pt-24 sm:pt-32">
+      <div className="mx-auto max-w-page">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr]">
+          <div className="max-w-[420px]">
+            <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-extrabold tracking-tight text-ink">
+              Fail the challenge,
+              <br />
+              meet the <span className="hand-underline">calm</span> screen.
+            </h2>
+            <p className="mt-4 text-[16px] leading-relaxed text-ink-soft">
+              No nagging. No guilt trips. Just a locked door — and a way to earn the key.
+            </p>
+          </div>
+          <LockedScreen domain="youtube.com" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function YourTurn() {
+  return (
+    <section className="px-6 pt-24 sm:pt-32">
+      <div className="mx-auto max-w-page">
+        <h2 className="text-center text-[clamp(1.5rem,3vw,2rem)] font-extrabold tracking-tight text-ink">
+          Your turn — this one&apos;s <span className="hand-underline">real</span>.
+        </h2>
+        <div className="mt-8">
+          <Challenge />
         </div>
       </div>
     </section>
@@ -125,6 +165,8 @@ export default function Page() {
       <main>
         <Hero />
         <HowItWorks />
+        <CalmSection />
+        <YourTurn />
         <CTA />
       </main>
       <Footer />

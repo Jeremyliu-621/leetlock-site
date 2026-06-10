@@ -71,6 +71,83 @@
   .animate-unlock {
     animation: unlock-pop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
+
+  /* ── Cinematic primitives (hero browser film) ──────────────────────────── */
+
+  /* Blinking text caret — editor + omnibox. */
+  @keyframes caret-blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+  }
+  .caret-blink {
+    animation: caret-blink 1.05s steps(1) infinite;
+  }
+
+  /* The gate / page screen popping into the viewport. */
+  @keyframes screen-pop {
+    0% { transform: scale(0.985) translateY(8px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .animate-screen-pop {
+    animation: screen-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* A browser tab sliding open. */
+  @keyframes tab-open {
+    0% { max-width: 0; opacity: 0; }
+    100% { max-width: 190px; opacity: 1; }
+  }
+  .animate-tab-open {
+    animation: tab-open 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Click ripple under the fake cursor. */
+  @keyframes cursor-ripple {
+    0% { transform: scale(0.2); opacity: 0.5; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+  .animate-ripple {
+    animation: cursor-ripple 0.5s ease-out forwards;
+  }
+
+  /* A terminal line streaming in. */
+  @keyframes line-in {
+    0% { transform: translateY(3px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  .animate-line-in {
+    animation: line-in 0.22s ease-out both;
+  }
+
+  /* Very subtle "breathing" — the calm Locked mascot. */
+  @keyframes breathe {
+    0%, 100% { transform: scale(1) rotate(-1.2deg); }
+    50% { transform: scale(1.04) rotate(-1.2deg); }
+  }
+  .animate-breathe {
+    animation: breathe 4.5s ease-in-out infinite;
+  }
+
+  /* Fade-and-rise, used once when a section scrolls into view. */
+  @keyframes rise-in {
+    0% { transform: translateY(14px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  .animate-rise-in {
+    animation: rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .caret-blink,
+    .animate-screen-pop,
+    .animate-tab-open,
+    .animate-ripple,
+    .animate-line-in,
+    .animate-breathe,
+    .animate-rise-in {
+      animation: none !important;
+    }
+  }
 }
 
 /* ── Embedded LeetMeow editor demo ──────────────────────────────────────────

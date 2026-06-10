@@ -5,3 +5,8 @@ out/
 
 # TypeScript incremental build info
 *.tsbuildinfo
+
+.vercel
+
+# Verification screenshots (regenerable via Playwright against the dev server)
+docs/shots/
