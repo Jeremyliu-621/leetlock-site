@@ -34,6 +34,8 @@ export function LockedScreen({ domain = 'youtube.com' }: { domain?: string }) {
   return (
     <div
       ref={ref}
+      role="img"
+      aria-label={`The LeetMeow blocked screen: "Locked — ${domain} is blocked. Earn timed access by solving the next challenge."`}
       className="ll-editor overflow-hidden rounded-2xl border-2 border-[#3d3d3d] shadow-[0_30px_80px_-32px_rgba(61,61,61,0.4)]"
     >
       <div className="grid min-h-[420px] place-items-center bg-[var(--ll-bg)] px-8 py-14 text-[var(--ll-text)]">

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { highlight } from './syntax';
 
 export type GatePhase = 'intercept' | 'code' | 'running' | 'accepted' | 'confirm' | 'through';
@@ -191,6 +192,12 @@ function Terminal({ phase, revealed }: { phase: GatePhase; revealed: number }) {
   const accepted = phase === 'accepted' || phase === 'confirm' || phase === 'through';
   const running = phase === 'running';
   const total = TESTS.length;
+  // Follow the output as it streams, like a real terminal.
+  const bodyRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = bodyRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [revealed, accepted]);
   return (
     <section className="flex shrink-0 flex-col overflow-hidden rounded-xl border border-[var(--ll-border)] bg-[var(--ll-surface)]">
       <div className="flex items-center justify-between border-b border-[var(--ll-border)] bg-[var(--ll-surface)] px-3 py-1.5">
@@ -208,7 +215,7 @@ function Terminal({ phase, revealed }: { phase: GatePhase; revealed: number }) {
           </span>
         </div>
       </div>
-      <div className="scrollbar-thin overflow-y-auto bg-[var(--ll-surface)] px-3 py-2.5 ll-mono text-xs leading-relaxed" style={{ height: '168px' }}>
+      <div ref={bodyRef} className="scrollbar-thin overflow-y-auto bg-[var(--ll-surface)] px-3 py-2.5 ll-mono text-xs leading-relaxed" style={{ height: '168px' }}>
         {phase === 'intercept' || phase === 'code' ? (
           <div className="text-[var(--ll-faint)]">
             <span className="mr-1">$</span> Run your code to see output here

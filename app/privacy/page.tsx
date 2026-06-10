@@ -142,7 +142,7 @@ export default function PrivacyPage() {
                 <span className="font-mono text-[10px] uppercase tracking-widest text-faint">
                   your browser
                 </span>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center justify-center gap-3">
                   {['rules', 'settings', 'progress', 'streaks'].map((d) => (
                     <span
                       key={d}

@@ -266,11 +266,13 @@ export function BrowserDemo() {
       step(125, () => setUrl(URL_TEXT.slice(0, k)));
     }
 
-    // Enter → loading → zoom back out
+    // Enter → loading → zoom back out. The tab shows the destination host
+    // while the navigation is in flight, like real Chrome.
     step(620, () => {
       setUrlLoading(true);
       setCamera('wide');
       setCursor({ x: 72, y: 40 });
+      setTabs((prev) => prev.map((tb) => (tb.id === 'b' ? { ...tb, label: 'youtube.com' } : tb)));
     });
 
     // …but before YouTube can render, the gate intercepts
@@ -340,8 +342,13 @@ export function BrowserDemo() {
       : { transform: 'scale(1)', transformOrigin: '50% 0%' };
 
   return (
-    <div className="ll-editor overflow-hidden rounded-2xl border-2 border-[#3d3d3d] bg-[var(--ll-bg)] shadow-[0_30px_80px_-32px_rgba(61,61,61,0.45)]">
+    <div
+      role="img"
+      aria-label="Animated demo: a browser tries to open youtube.com, but LeetMeow intercepts it with a coding challenge. After the solution passes all tests, a confirmation screen asks 'Are you sure you want to continue?' before YouTube loads."
+      className="ll-editor overflow-hidden rounded-2xl border-2 border-[#3d3d3d] bg-[var(--ll-bg)] shadow-[0_30px_80px_-32px_rgba(61,61,61,0.45)]"
+    >
       <div
+        aria-hidden="true"
         className="relative will-change-transform"
         style={{ ...cameraStyle, transition: 'transform 0.95s cubic-bezier(0.65,0,0.35,1)' }}
       >
@@ -419,7 +426,7 @@ export function BrowserDemo() {
           {/* loading bar */}
           {urlLoading && (
             <span className="absolute inset-x-0 bottom-0 h-[2px] overflow-hidden">
-              <span className="block h-full w-1/3 animate-[line-in_0.3s_ease-out] bg-[var(--ll-brand)]" style={{ animation: 'tab-open 1s ease-out' }} />
+              <span className="animate-omni-load block h-full w-1/3 bg-[var(--ll-accent)]" />
             </span>
           )}
         </div>
