@@ -5,17 +5,20 @@ import { highlight } from './syntax';
 
 export type GatePhase = 'intercept' | 'code' | 'running' | 'accepted' | 'confirm' | 'through';
 
-// The eight Two Sum cases (3 visible + 5 hidden), streamed one-by-one on submit.
+// The eight Two Sum cases (3 visible + 5 hidden), streamed one-by-one on
+// submit. Inputs and per-test durations mirror what the extension's judge
+// prints (see /leet TerminalPanel.tsx buildEntries).
 const TESTS = [
-  '[2,7,11,15], 9',
-  '[3,2,4], 6',
-  '[3,3], 6',
-  '[1,5,3,2], 4',
-  '[0,4,3,0], 0',
-  '[-1,-2,-3,-4,-5], -8',
-  '[1,2,3,4,5], 9',
-  '[2,5,5,11], 10',
+  { input: '[2,7,11,15], 9', ms: 4 },
+  { input: '[3,2,4], 6', ms: 2 },
+  { input: '[3,3], 6', ms: 1 },
+  { input: '[1,5,3,2], 4', ms: 2 },
+  { input: '[0,4,3,0], 0', ms: 1 },
+  { input: '[-1,-2,-3,-4,-5], -8', ms: 3 },
+  { input: '[1,2,3,4,5], 9', ms: 2 },
+  { input: '[2,5,5,11], 10', ms: 1 },
 ] as const;
+const TOTAL_MS = TESTS.reduce((s, t) => s + t.ms, 0) + 5; // + judge overhead
 
 function Ear({ className = '' }: { className?: string }) {
   return (
@@ -66,9 +69,15 @@ function RunActions({ running }: { running: boolean }) {
   );
 }
 
-// Static between phase changes — memoized so the ~230 per-keystroke renders
-// during the typing beat don't reconcile the whole bar.
-const TopBar = memo(function TopBar({ running }: { running: boolean }) {
+function formatCountdown(secs: number): string {
+  const m = Math.floor(Math.max(secs, 0) / 60);
+  const s = Math.max(secs, 0) % 60;
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
+
+// Static apart from the once-a-second countdown and the running flag — memoized
+// so the ~230 per-keystroke renders during the typing beat don't reconcile it.
+const TopBar = memo(function TopBar({ running, secondsLeft }: { running: boolean; secondsLeft: number }) {
   return (
     <header className="relative flex h-11 shrink-0 items-center justify-between px-5">
       <div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center">
@@ -104,7 +113,7 @@ const TopBar = memo(function TopBar({ running }: { running: boolean }) {
             <line x1="12" x2="15" y1="14" y2="11" />
             <circle cx="12" cy="14" r="8" />
           </svg>
-          <span className="ll-mono text-sm font-bold text-[var(--ll-muted)] tabular-nums">9:58</span>
+          <span className="ll-mono text-sm font-bold text-[var(--ll-muted)] tabular-nums">{formatCountdown(secondsLeft)}</span>
         </div>
       </div>
     </header>
@@ -173,8 +182,12 @@ function Editor({ code, caret }: { code: string; caret: boolean }) {
           </svg>
           Code
         </span>
-        <span className="rounded-md border border-[var(--ll-border)] bg-[var(--ll-surface-2)] px-2.5 py-1 text-[11px] font-medium text-[var(--ll-text)]">
-          JavaScript
+        {/* The extension's JS/Py language <select>, frozen on Python for the film. */}
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--ll-border)] bg-[var(--ll-surface-2)] px-2.5 py-1 text-[11px] font-medium text-[var(--ll-text)]">
+          Python
+          <svg width="8" height="8" viewBox="0 0 12 12" fill="none" className="text-[var(--ll-muted)]" aria-hidden="true">
+            <path d="M2 4.5l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </span>
       </div>
       <div className="flex min-h-0 flex-1 overflow-hidden">
@@ -196,49 +209,77 @@ function Terminal({ phase, revealed }: { phase: GatePhase; revealed: number }) {
   const accepted = phase === 'accepted' || phase === 'confirm' || phase === 'through';
   const running = phase === 'running';
   const total = TESTS.length;
+  const showOutput = running || accepted;
+
+  // Stamp the wall-clock time once, when the submit starts — the extension's
+  // terminal prefixes the system line with it. Cleared for the next loop.
+  const timeRef = useRef<string | null>(null);
+  if (showOutput && timeRef.current === null) {
+    timeRef.current = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  }
+  useEffect(() => {
+    if (phase === 'intercept') timeRef.current = null;
+  }, [phase]);
+
   // Follow the output as it streams, like a real terminal.
   const bodyRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = bodyRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [revealed, accepted]);
+
   return (
     <section className="flex shrink-0 flex-col overflow-hidden rounded-xl border border-[var(--ll-border)] bg-[var(--ll-surface)]">
-      <div className="flex items-center justify-between border-b border-[var(--ll-border)] bg-[var(--ll-surface)] px-3 py-1.5">
+      <div className="flex items-center justify-between border-b border-[var(--ll-border)] bg-[var(--ll-surface)]">
         <div className="flex">
-          <span className="border-b-2 border-[var(--ll-accent)] px-3 py-1 ll-mono text-[10px] uppercase tracking-widest text-[var(--ll-text)]">
+          <span className="border-b-2 border-[var(--ll-accent)] px-3 py-1.5 ll-mono text-[10px] uppercase tracking-widest text-[var(--ll-text)]">
             Terminal
           </span>
-          <span className="flex items-center gap-1.5 px-3 py-1 ll-mono text-[10px] uppercase tracking-widest text-[var(--ll-faint)]">
+          <span className="flex items-center gap-1.5 px-3 py-1.5 ll-mono text-[10px] uppercase tracking-widest text-[var(--ll-faint)]">
             Test Results
-            {(running || accepted) && (
-              <span className={`tabular-nums ${accepted ? 'text-[var(--ll-success)]' : 'text-[var(--ll-faint)]'}`}>
-                {accepted ? `${total}/${total}` : `${revealed}/${total}`}
-              </span>
+            {running && (
+              <span className="tabular-nums motion-safe:animate-pulse">···</span>
+            )}
+            {accepted && (
+              <span className="tabular-nums text-[var(--ll-success)]">{total}/{total}</span>
             )}
           </span>
         </div>
+        {/* The extension's copy/clear micro-controls. */}
+        <div className="mr-1 flex items-center gap-0.5">
+          {showOutput && (
+            <span className="px-2 py-1 ll-mono text-[9px] uppercase tracking-wider text-[var(--ll-faint)]">copy</span>
+          )}
+          <span className="px-2 py-1 ll-mono text-[9px] uppercase tracking-wider text-[var(--ll-faint)]">clear</span>
+        </div>
       </div>
       <div ref={bodyRef} className="scrollbar-thin h-[120px] overflow-y-auto bg-[var(--ll-surface)] px-3 py-2.5 ll-mono text-xs leading-relaxed sm:h-[168px]">
-        {phase === 'intercept' || phase === 'code' ? (
+        {!showOutput ? (
           <div className="text-[var(--ll-faint)]">
             <span className="mr-1">$</span> Run your code to see output here
           </div>
         ) : (
           <div className="space-y-1">
-            <div className="text-[var(--ll-faint)]">Submitting {total} test cases…</div>
+            <div className="text-[var(--ll-faint)]">
+              [{timeRef.current}] Submitting {total} test cases...
+            </div>
             {TESTS.slice(0, accepted ? total : revealed).map((t, i) => (
               <div key={i} className="animate-line-in">
                 <span className="font-semibold text-[var(--ll-success)]">PASS</span>
                 <span className="ml-2 text-[var(--ll-faint)]">Test {i + 1}</span>
-                <span className="ml-2 text-[var(--ll-muted)]">({t})</span>
+                <span className="ml-2 text-[var(--ll-muted)]">({t.input})</span>
+                <span className="ml-2 text-[var(--ll-faint)] tabular-nums">{t.ms}ms</span>
               </div>
             ))}
             {accepted && (
-              <div className="pt-1 font-bold text-[var(--ll-success)]">
-                ACCEPTED
-                <span className="ml-3 font-normal text-[var(--ll-muted)]">{total}/{total} passed</span>
-              </div>
+              <>
+                <div aria-hidden="true">&nbsp;</div>
+                <div className="py-1 font-bold text-[var(--ll-success)]">
+                  ACCEPTED
+                  <span className="ml-3 font-normal text-[var(--ll-muted)]">{total}/{total} passed</span>
+                  <span className="ml-2 font-normal text-[var(--ll-faint)] tabular-nums">{TOTAL_MS}ms</span>
+                </div>
+              </>
             )}
           </div>
         )}
@@ -283,16 +324,18 @@ export function EditorGate({
   phase,
   code,
   revealed,
+  secondsLeft,
 }: {
   phase: GatePhase;
   code: string;
   revealed: number;
+  secondsLeft: number;
 }) {
   return (
     <div className="ll-editor relative h-full overflow-hidden bg-[var(--ll-bg)] text-[var(--ll-text)]">
       <div className="flex h-full flex-col">
-        <TopBar running={phase === 'running'} />
-        <main className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden px-1.5 pb-1.5 lg:flex-row lg:gap-0">
+        <TopBar running={phase === 'running'} secondsLeft={secondsLeft} />
+        <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden px-1.5 pb-1.5 lg:flex-row lg:gap-0">
           <div className="flex flex-col overflow-hidden rounded-xl border border-[var(--ll-border)] bg-[var(--ll-surface)] max-lg:max-h-[24%] lg:w-[40%]">
             <ProblemPanel />
           </div>
@@ -303,21 +346,22 @@ export function EditorGate({
             <Editor code={code} caret={phase === 'code'} />
             <Terminal phase={phase} revealed={revealed} />
           </div>
-        </main>
+        </div>
       </div>
       {(phase === 'confirm' || phase === 'through') && <ConfirmGate pressed={phase === 'through'} />}
     </div>
   );
 }
 
-// The scripted keystrokes for the Two Sum solution — includes a real typo that
-// gets corrected, so the typing reads as human. Consumed by the director.
+// The scripted keystrokes for the extension's canonical Python Two Sum
+// solution (starterCode.python in /leet's problem bank) — includes a real typo
+// that gets caught and fixed, so the typing reads as human. Consumed by the
+// director in browser-demo.tsx.
 export const CODE_PROGRAM = [
-  { t: 'type', s: 'function twoSum(nums, target) {\n  const seen = new ' },
-  { t: 'type', s: 'Mpa' }, // typo…
-  { t: 'pause', d: 360 },
-  { t: 'back', n: 3 }, // …caught and fixed
-  { t: 'type', s: 'Map();\n  for (let i = 0; i < nums.length; i++) {\n    const need = target - nums[i];\n    if (seen.has(need)) ' },
-  { t: 'pause', d: 240 },
-  { t: 'type', s: 'return [seen.get(need), i];\n    seen.set(nums[i], i);\n  }\n}' },
+  { t: 'type', s: 'def twoSum(nums, target):\n    seen = {}\n    for i, v in enumrate' },
+  { t: 'pause', d: 420 }, // …squint…
+  { t: 'back', n: 4 }, // enumrate → enum
+  { t: 'type', s: 'erate(nums):\n        if target - v in seen:\n            ' },
+  { t: 'pause', d: 260 },
+  { t: 'type', s: 'return [seen[target - v], i]\n        seen[v] = i\n    return []' },
 ] as const;

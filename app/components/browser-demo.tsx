@@ -203,6 +203,12 @@ function Cursor({ x, y, clickKey }: { x: number; y: number; clickKey: number }) 
 }
 
 const URL_TEXT = 'youtube.com';
+// What the omnibox really shows after declarativeNetRequest redirects the
+// navigation to the extension's challenge page.
+const GATE_URL = 'chrome-extension://kbpnfcdeplhjbmagfkomdnlpjcheafbi/src/pages/challenge/index.html?target=youtube.com';
+// The challenge page's real <title> in /leet.
+const GATE_TAB_LABEL = 'LeetMeow — Challenge';
+const CHALLENGE_SECONDS = 600; // the extension's 10:00 default time limit
 
 export function BrowserDemo() {
   const reduce = usePrefersReducedMotion();
@@ -219,19 +225,30 @@ export function BrowserDemo() {
   const [revealed, setRevealed] = useState(0);
   const [cursor, setCursor] = useState({ x: 86, y: 52 });
   const [clickKey, setClickKey] = useState(0);
+  const [secondsLeft, setSecondsLeft] = useState(CHALLENGE_SECONDS);
 
   // Patch the film's second tab (id 'b') — relabels as it navigates.
   const patchTab = (changes: Partial<Tab>) =>
     setTabs((prev) => prev.map((tb) => (tb.id === 'b' ? { ...tb, ...changes } : tb)));
+
+  // The gate's countdown — ticks while the challenge is open, freezes the
+  // moment the submission is accepted, exactly like the extension's timer.
+  useEffect(() => {
+    if (reduce) return;
+    if (phase !== 'intercept' && phase !== 'code' && phase !== 'running') return;
+    const id = setInterval(() => setSecondsLeft((s) => Math.max(s - 1, 0)), 1000);
+    return () => clearInterval(id);
+  }, [phase, reduce]);
 
   useEffect(() => {
     if (reduce) {
       // Static, representative frame — no autoplay.
       setPhase('code');
       setCamera('wide');
-      setTabs([{ id: 'a', label: 'Today — Tasks', kind: 'page', active: false }, { id: 'b', label: 'Locked', kind: 'locked', active: true }]);
-      setUrl(URL_TEXT);
+      setTabs([{ id: 'a', label: 'Today — Tasks', kind: 'page', active: false }, { id: 'b', label: GATE_TAB_LABEL, kind: 'locked', active: true }]);
+      setUrl(GATE_URL);
       setCode(fullCode);
+      setSecondsLeft(578);
       return;
     }
 
@@ -257,6 +274,7 @@ export function BrowserDemo() {
       setCode('');
       setRevealed(0);
       setCursor({ x: 86, y: 52 });
+      setSecondsLeft(CHALLENGE_SECONDS);
     });
 
     // zoom toward the tab strip
@@ -293,11 +311,14 @@ export function BrowserDemo() {
       patchTab({ label: 'youtube.com' });
     });
 
-    // …but before YouTube can render, the gate intercepts
+    // …but before YouTube can render, declarativeNetRequest redirects the
+    // navigation to the extension's challenge page — omnibox and tab title
+    // change to the gate's, like a real redirect.
     step(1150, () => {
       setUrlLoading(false);
       setPhase('intercept');
-      patchTab({ label: 'Locked', kind: 'locked' });
+      setUrl(GATE_URL);
+      patchTab({ label: GATE_TAB_LABEL, kind: 'locked' });
     });
 
     // type the solution (with a corrected typo, baked into the frames)
@@ -331,9 +352,10 @@ export function BrowserDemo() {
       setPhase('through');
     });
 
-    // YouTube finally renders
+    // YouTube finally renders — the gate navigates back to the earned site
     step(650, () => {
       setPhase('youtube');
+      setUrl(URL_TEXT);
       patchTab({ label: 'YouTube', kind: 'youtube' });
       setCursor({ x: 80, y: 60 });
     });
@@ -420,18 +442,32 @@ export function BrowserDemo() {
               </span>
             ))}
             <span className="grid h-7 w-7 place-items-center rounded-full">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              {urlLoading ? (
+                // Chrome swaps reload for a stop (X) while a page is loading.
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+                </svg>
+              ) : (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              )}
             </span>
           </div>
           {/* omnibox */}
           <div className="flex h-8 flex-1 items-center gap-2 rounded-full border border-[var(--ll-border)] bg-[var(--ll-bg)] px-4">
-            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className="text-[var(--ll-faint)]" aria-hidden="true">
-              <rect x="3.5" y="7.3" width="9" height="6" rx="1.2" />
-              <path d="M5.6 7.3V5.1a2.4 2.4 0 0 1 4.7-.6" strokeLinecap="round" />
-            </svg>
-            <span className="ll-mono text-[12px] text-[var(--ll-text)]">
+            {url.startsWith('chrome-extension://') ? (
+              // Extension pages get a puzzle piece, not a padlock.
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-[var(--ll-faint)]" aria-hidden="true">
+                <path d="M10 4a2 2 0 1 1 4 0v1h3a1 1 0 0 1 1 1v3h-1a2 2 0 1 0 0 4h1v3a1 1 0 0 1-1 1h-3v-1a2 2 0 1 0-4 0v1H7a1 1 0 0 1-1-1v-3H5a2 2 0 1 1 0-4h1V6a1 1 0 0 1 1-1h3V4Z" strokeLinejoin="round" />
+              </svg>
+            ) : (
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" className="shrink-0 text-[var(--ll-faint)]" aria-hidden="true">
+                <rect x="3.5" y="7.3" width="9" height="6" rx="1.2" />
+                <path d="M5.6 7.3V5.1a2.4 2.4 0 0 1 4.7-.6" strokeLinecap="round" />
+              </svg>
+            )}
+            <span className="min-w-0 flex-1 truncate ll-mono text-[12px] text-[var(--ll-text)]">
               {url || <span className="text-[var(--ll-faint)]">Search or type a URL</span>}
               {phase === 'newTab' && !urlLoading && (
                 <span className="caret-blink ml-px inline-block h-[1em] w-[1.5px] translate-y-[2px] bg-[var(--ll-text)]" />
@@ -451,7 +487,7 @@ export function BrowserDemo() {
         <div className="relative h-[520px] overflow-hidden bg-white lg:h-[560px]">
           {(phase === 'boot' || phase === 'zoomTabs') && <StartPage />}
           {phase === 'newTab' && <NewTabPage loading={urlLoading} />}
-          {gatePhase && <EditorGate phase={gatePhase} code={code} revealed={revealed} />}
+          {gatePhase && <EditorGate phase={gatePhase} code={code} revealed={revealed} secondsLeft={secondsLeft} />}
           {phase === 'youtube' && (
             <div className="h-full animate-screen-pop">
               <YouTubeHome />
