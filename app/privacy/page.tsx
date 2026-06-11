@@ -116,7 +116,7 @@ export default function PrivacyPage() {
               LeetMeow runs entirely in your browser. No servers, no analytics, no
               accounts — there is nothing to leak, sell, or subpoena.
             </p>
-            <p className="mt-4 font-mono text-[12px] text-faint">
+            <p className="mt-4 font-mono text-[12px] text-muted">
               Privacy Policy · last updated June 9, 2026
             </p>
           </div>
@@ -139,7 +139,7 @@ export default function PrivacyPage() {
             <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-6">
               {/* Browser bubble */}
               <div className="sketch flex flex-col items-center gap-2 bg-bg px-8 py-6">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-faint">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
                   your browser
                 </span>
                 <div className="flex flex-wrap items-center justify-center gap-3">
@@ -160,14 +160,14 @@ export default function PrivacyPage() {
                   <path d="M4 14 H52 M52 14 l-8 -6 M52 14 l-8 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="3 5" />
                   <path d="M22 4 42 24M42 4 22 24" stroke="#b3503e" strokeWidth="2.5" strokeLinecap="round" />
                 </svg>
-                <span className="font-mono text-[10px] text-faint">nothing sent</span>
+                <span className="font-mono text-[10px] text-muted">nothing sent</span>
               </div>
               {/* The internet */}
               <div className="flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-line px-8 py-6">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-faint">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
                   the internet
                 </span>
-                <span className="text-[14px] text-faint">no LeetMeow server exists</span>
+                <span className="text-[14px] text-muted">no LeetMeow server exists</span>
               </div>
             </div>
           </div>

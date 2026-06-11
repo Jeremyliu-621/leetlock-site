@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 
 // Warm, earthy syntax palette (Gruvbox-light inspired) matching the Paper cards.
 const KW = '#9d0006';
-const FN = '#b57614';
+const FN = '#8a5a0f';
 const NUM = '#8f3f71';
 const TX = '#3a352e';
 
@@ -32,14 +32,18 @@ function MiniToggle({ on = true }: { on?: boolean }) {
 export function BlockGraphic() {
   const rows = ['youtube.com', 'reddit.com', 'x.com'];
   return (
-    <div className="ll-editor ll-paper flex h-full flex-col rounded-lg border border-[var(--ll-border)] bg-[var(--ll-surface)] p-3 text-[var(--ll-text)]">
-      <div className="mb-2 ll-mono text-[8px] uppercase tracking-widest text-[var(--ll-faint)]">
+    <div
+      role="img"
+      aria-label="The blocked-sites rules table from LeetMeow's settings: youtube.com, reddit.com, and x.com, each toggled on"
+      className="ll-editor ll-paper flex h-full flex-col rounded-lg border border-[var(--ll-border)] bg-[var(--ll-surface)] p-3 text-[var(--ll-text)]"
+    >
+      <div className="mb-2 ll-mono text-[8px] uppercase tracking-widest text-[var(--ll-muted)]">
         Blocked sites
       </div>
       <div className="divide-y divide-[var(--ll-border)] overflow-hidden rounded border border-[var(--ll-border)]">
         <div className="grid grid-cols-[1fr_auto] gap-2 bg-[var(--ll-surface-2)] px-2.5 py-1.5">
-          <span className="ll-mono text-[8px] uppercase tracking-widest text-[var(--ll-faint)]">Pattern</span>
-          <span className="ll-mono text-[8px] uppercase tracking-widest text-[var(--ll-faint)]">On</span>
+          <span className="ll-mono text-[8px] uppercase tracking-widest text-[var(--ll-muted)]">Pattern</span>
+          <span className="ll-mono text-[8px] uppercase tracking-widest text-[var(--ll-muted)]">On</span>
         </div>
         {rows.map((r) => (
           <div key={r} className="grid grid-cols-[1fr_auto] items-center gap-2 px-2.5 py-[7px]">
@@ -49,7 +53,7 @@ export function BlockGraphic() {
         ))}
       </div>
       <div className="mt-auto flex items-center gap-1.5 pt-2">
-        <span className="flex-1 rounded border border-[var(--ll-border)] bg-[var(--ll-surface-2)] px-2 py-1 ll-mono text-[10px] text-[var(--ll-faint)]">
+        <span className="flex-1 rounded border border-[var(--ll-border)] bg-[var(--ll-surface-2)] px-2 py-1 ll-mono text-[10px] text-[var(--ll-muted)]">
           e.g. twitter.com
         </span>
         <span className="rounded border border-[var(--ll-border)] px-2.5 py-1 ll-mono text-[10px] text-[var(--ll-muted)]">
@@ -82,7 +86,11 @@ export function SolveGraphic() {
     </>,
   ];
   return (
-    <div className="ll-editor ll-paper flex h-full flex-col overflow-hidden rounded-lg border border-[var(--ll-border)] bg-[var(--ll-surface)] text-[var(--ll-text)]">
+    <div
+      role="img"
+      aria-label="The LeetMeow editor mid-solve: a few lines of the Two Sum solution with Run and Submit buttons"
+      className="ll-editor ll-paper flex h-full flex-col overflow-hidden rounded-lg border border-[var(--ll-border)] bg-[var(--ll-surface)] text-[var(--ll-text)]"
+    >
       {/* header */}
       <div className="flex items-center justify-between border-b border-[var(--ll-border)] px-2.5 py-1.5">
         <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[var(--ll-text)]">
@@ -91,7 +99,7 @@ export function SolveGraphic() {
           </svg>
           Code
         </span>
-        <span className="ll-mono text-[8px] uppercase tracking-widest text-[var(--ll-faint)]">javascript</span>
+        <span className="ll-mono text-[8px] uppercase tracking-widest text-[var(--ll-muted)]">javascript</span>
       </div>
       {/* code */}
       <div className="flex flex-1 py-2 ll-mono text-[11px] leading-[1.65]">
@@ -143,7 +151,11 @@ export function UnlockGraphic() {
   const mm = String(Math.floor(secs / 60)).padStart(2, '0');
   const ss = String(secs % 60).padStart(2, '0');
   return (
-    <div className="ll-editor ll-paper flex h-full flex-col items-center justify-center rounded-lg border border-[var(--ll-border)] bg-[var(--ll-surface)] p-4 text-center text-[var(--ll-text)]">
+    <div
+      role="img"
+      aria-label="Access granted: youtube.com unlocked, with a live countdown ticking down from ten minutes"
+      className="ll-editor ll-paper flex h-full flex-col items-center justify-center rounded-lg border border-[var(--ll-border)] bg-[var(--ll-surface)] p-4 text-center text-[var(--ll-text)]"
+    >
       <div className="mx-auto mb-2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--ll-success)] bg-[var(--ll-success-bg)]">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M5 13l4 4L19 7" stroke="var(--ll-success)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />

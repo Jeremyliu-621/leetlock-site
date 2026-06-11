@@ -49,7 +49,7 @@ function Hero() {
       {/* The film: a browser tries to reach YouTube and meets the gate. */}
       <div className="mx-auto mt-12 max-w-page sm:mt-14">
         <BrowserDemo />
-        <p className="mt-4 text-center font-mono text-[12px] text-faint">
+        <p className="mt-4 text-center font-mono text-[12px] text-muted">
           every blocked site costs one problem
         </p>
       </div>
@@ -149,7 +149,7 @@ function CTA() {
               Get LeetMeow →
             </a>
           </div>
-          <p className="mt-5 font-mono text-[12px] text-faint">
+          <p className="mt-5 font-mono text-[12px] text-muted">
             free · open source · MIT
           </p>
         </div>

@@ -395,16 +395,15 @@ export function BrowserDemo() {
               </svg>
             </div>
           ))}
-          <button
-            type="button"
-            tabIndex={-1}
+          {/* Scenery, not a control — the fake cursor does the "clicking". */}
+          <span
             aria-hidden="true"
-            className="mb-1 ml-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-[var(--ll-muted)] hover:bg-[color:rgba(255,255,255,0.5)]"
+            className="mb-1 ml-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-[var(--ll-muted)]"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
               <path d="M12 5v14M5 12h14" strokeLinecap="round" />
             </svg>
-          </button>
+          </span>
         </div>
 
         {/* ── Toolbar ── */}

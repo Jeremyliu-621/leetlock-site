@@ -13,7 +13,7 @@ export default function NotFound() {
         <div className="mx-auto w-full max-w-[520px] pb-16 text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/leetmeow.png" alt="" className="tilt-1 mx-auto h-16 w-16" />
-          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
+          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
             404
           </p>
           <h1 className="mt-4 text-[clamp(1.8rem,4vw,2.4rem)] font-extrabold tracking-tight text-ink">

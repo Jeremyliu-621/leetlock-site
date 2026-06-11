@@ -63,7 +63,13 @@ const cmThemeLeetmeow = EditorView.theme(
   { dark: false },
 );
 
-const cmExtensions = [javascript(), cmThemeLeetmeow, syntaxHighlighting(defaultHighlightStyle)];
+const cmExtensions = [
+  javascript(),
+  cmThemeLeetmeow,
+  syntaxHighlighting(defaultHighlightStyle),
+  // Names the textbox CodeMirror renders, for screen readers.
+  EditorView.contentAttributes.of({ 'aria-label': 'Code editor — JavaScript' }),
+];
 
 // Mac shows ⌘; everyone else gets Ctrl. Resolved after hydration so the
 // static export stays platform-neutral.
@@ -247,7 +253,8 @@ function TopBar({
   verdictMode: 'run' | 'submit';
 }) {
   return (
-    <header className="relative flex h-11 shrink-0 items-center justify-between px-5" role="banner">
+    // No banner role here — the site nav is the page's banner; this is a replica.
+    <header className="relative flex h-11 shrink-0 items-center justify-between px-5">
       {/* Centered Run / Submit cluster (desktop) */}
       <div className="pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 justify-center sm:flex">
         <div className="pointer-events-auto">
@@ -766,7 +773,7 @@ export function Challenge() {
           verdictMode={mode}
         />
 
-        <main className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden px-1.5 pb-1.5 lg:flex-row lg:gap-0">
+        <div className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-hidden px-1.5 pb-1.5 lg:flex-row lg:gap-0">
           {/* Problem panel card */}
           <div className="flex flex-col overflow-hidden rounded-xl border border-[var(--ll-border)] bg-[var(--ll-surface)] max-lg:max-h-[26%] lg:w-[42%]">
             <ProblemPanel problem={problem} />
@@ -872,7 +879,7 @@ export function Challenge() {
               </div>
             </section>
           </div>
-        </main>
+        </div>
       </div>
     </div>
   );

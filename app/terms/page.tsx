@@ -16,7 +16,7 @@ export default function TermsPage() {
           <h1 className="text-[clamp(2rem,4.4vw,2.8rem)] font-extrabold tracking-tight text-ink">
             Terms of Service
           </h1>
-          <p className="mt-2 font-mono text-[12px] text-faint">
+          <p className="mt-2 font-mono text-[12px] text-muted">
             last updated June 6, 2026
           </p>
 

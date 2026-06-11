@@ -31,7 +31,7 @@ export function Nav() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/leetmeow.png"
-            alt="LeetMeow"
+            alt=""
             width={26}
             height={26}
             className="h-[26px] w-[26px]"

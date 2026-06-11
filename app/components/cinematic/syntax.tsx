@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 // whatever fragment has been "typed" so far, so it must tolerate half-written
 // tokens. Colors are the warm Gruvbox-light palette used across the Paper theme.
 const KW = '#9d0006'; // keywords
-const FN = '#b57614'; // function-call names
+const FN = '#8a5a0f'; // function-call names
 const NUM = '#8f3f71'; // numbers
 const STR = '#797403'; // strings
 const COM = '#a39d94'; // comments
