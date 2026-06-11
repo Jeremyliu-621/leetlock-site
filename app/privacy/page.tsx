@@ -103,7 +103,7 @@ export default function PrivacyPage() {
   return (
     <>
       <Nav />
-      <main className="px-6 pt-28 sm:pt-32">
+      <main id="main" className="px-6 pt-28 sm:pt-32">
         <div className="mx-auto max-w-[880px]">
           {/* ── Visual hero ── */}
           <div className="text-center">

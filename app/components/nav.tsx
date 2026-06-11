@@ -20,8 +20,14 @@ export function Nav() {
         scrolled ? 'border-b border-line' : 'border-b border-transparent'
       }`}
     >
+      <a
+        href="#main"
+        className="skip-link sketch-soft inline-flex h-9 items-center bg-ink px-4 text-[14px] font-semibold text-bg"
+      >
+        Skip to content
+      </a>
       <div className="mx-auto flex h-12 max-w-page items-center justify-between">
-        <a href="#top" className="flex items-center gap-2">
+        <a href="/#top" className="flex items-center gap-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/brand/leetmeow.png"

@@ -11,13 +11,13 @@ export default function TermsPage() {
   return (
     <>
       <Nav />
-      <main className="px-6 pt-28 sm:pt-32">
+      <main id="main" className="px-6 pt-28 sm:pt-32">
         <article className="legal mx-auto max-w-[720px]">
           <h1 className="text-[clamp(2rem,4.4vw,2.8rem)] font-extrabold tracking-tight text-ink">
             Terms of Service
           </h1>
-          <p className="mt-2 font-mono text-[13px] text-faint">
-            Last updated: June 6, 2026
+          <p className="mt-2 font-mono text-[12px] text-faint">
+            last updated June 6, 2026
           </p>
 
           <h2>1. Acceptance</h2>
