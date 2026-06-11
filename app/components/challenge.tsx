@@ -193,6 +193,7 @@ function RunActions({
           type="button"
           onClick={onRun}
           disabled={isRunning}
+          aria-keyshortcuts="Control+Enter Meta+Enter"
           aria-label="Run visible test cases"
           title={`Run (${keys.run})`}
           className={`inline-flex items-center gap-1.5 ${pad} ${textSize} font-medium text-[var(--ll-text)] transition-colors hover:bg-[var(--ll-surface)] active:bg-[var(--ll-bg)] disabled:cursor-not-allowed disabled:opacity-50`}
@@ -211,6 +212,7 @@ function RunActions({
           type="button"
           onClick={onSubmit}
           disabled={isRunning}
+          aria-keyshortcuts="Control+Shift+Enter Meta+Shift+Enter"
           aria-label="Submit solution against all test cases"
           title={`Submit (${keys.submit})`}
           className={`inline-flex items-center gap-1.5 ${pad} ${textSize} font-semibold text-[var(--ll-success)] transition-colors hover:bg-[var(--ll-surface)] active:bg-[var(--ll-bg)] disabled:cursor-not-allowed disabled:opacity-50`}
