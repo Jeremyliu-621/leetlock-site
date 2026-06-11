@@ -6,7 +6,7 @@ import { javascript } from '@codemirror/lang-javascript';
 import { EditorView, keymap } from '@codemirror/view';
 import { Prec } from '@codemirror/state';
 import { defaultHighlightStyle, syntaxHighlighting } from '@codemirror/language';
-import { PROBLEMS, runProblem, fmt, type Problem, type RunOutcome } from '../lib/problems';
+import { PROBLEMS, runProblemSafe, fmt, type Problem, type RunOutcome } from '../lib/problems';
 
 const CodeMirror = dynamic(() => import('@uiw/react-codemirror'), {
   ssr: false,
@@ -709,22 +709,31 @@ export function Challenge() {
   // `execute` is recreated per keystroke.
   const executeRef = useRef<(which: 'run' | 'submit') => void>(() => {});
 
+  // Invalidates in-flight runs when the problem switches or a new run starts.
+  const runSeq = useRef(0);
+
   const switchTo = (id: string) => {
+    runSeq.current++;
     setActiveId(id);
     setOutcome(null);
     setMode('run');
+    setRunning(false);
   };
 
   const execute = useCallback(
     (which: 'run' | 'submit') => {
       if (runningTimer.current) clearTimeout(runningTimer.current);
+      const seq = ++runSeq.current;
       setMode(which);
       setRunning(true);
       // Brief async tick so the spinner + "Running…" state is visible, like the real judge.
       runningTimer.current = setTimeout(() => {
         const tests = which === 'run' ? problem.visibleTests : [...problem.visibleTests, ...problem.hiddenTests];
-        setOutcome(runProblem(code, problem.functionName, tests));
-        setRunning(false);
+        void runProblemSafe(code, problem.functionName, tests).then((outcome) => {
+          if (runSeq.current !== seq) return;
+          setOutcome(outcome);
+          setRunning(false);
+        });
       }, 320);
     },
     [code, problem],

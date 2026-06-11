@@ -209,3 +209,97 @@ export function fmt(v: unknown): string {
   if (typeof v === 'string') return JSON.stringify(v);
   return JSON.stringify(v) ?? String(v);
 }
+
+// ── Sandboxed runner ─────────────────────────────────────────────────────────
+// Visitor code runs in a throwaway Worker so an accidental `while (true) {}`
+// can be terminated instead of freezing the page. Self-contained source —
+// duplicates the runner because the worker can't import module scope.
+
+const WORKER_SRC = `
+self.onmessage = function (e) {
+  var code = e.data.code, functionName = e.data.functionName, tests = e.data.tests;
+  function deepEqual(a, b) {
+    if (a === b) return true;
+    if (typeof a !== typeof b) return false;
+    if (Array.isArray(a) && Array.isArray(b)) {
+      if (a.length !== b.length) return false;
+      for (var i = 0; i < a.length; i++) if (!deepEqual(a[i], b[i])) return false;
+      return true;
+    }
+    if (a && b && typeof a === 'object') {
+      var ka = Object.keys(a), kb = Object.keys(b);
+      if (ka.length !== kb.length) return false;
+      return ka.every(function (k) { return deepEqual(a[k], b[k]); });
+    }
+    return false;
+  }
+  var fn = null;
+  try {
+    fn = new Function(code + '\\n; return typeof ' + functionName + ' === "function" ? ' + functionName + ' : null;')();
+  } catch (err) {
+    self.postMessage({ ok: false, compileError: (err && err.message) || String(err), results: [] });
+    return;
+  }
+  if (!fn) {
+    self.postMessage({ ok: false, compileError: 'Define a function called ' + functionName + '().', results: [] });
+    return;
+  }
+  var results = tests.map(function (t) {
+    try {
+      var got = fn.apply(null, t.args);
+      return { args: t.args, expected: t.expected, got: got, pass: deepEqual(got, t.expected) };
+    } catch (err) {
+      return { args: t.args, expected: t.expected, got: undefined, pass: false, error: (err && err.message) || String(err) };
+    }
+  });
+  var ok = results.length > 0 && results.every(function (r) { return r.pass; });
+  self.postMessage({ ok: ok, results: results });
+};
+`;
+
+export const RUN_TIMEOUT_MS = 2500;
+
+export function runProblemSafe(
+  code: string,
+  functionName: string,
+  tests: readonly TestCase[],
+  timeoutMs: number = RUN_TIMEOUT_MS,
+): Promise<RunOutcome> {
+  if (typeof Worker === 'undefined') {
+    return Promise.resolve(runProblem(code, functionName, tests));
+  }
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(new Blob([WORKER_SRC], { type: 'application/javascript' }));
+    let worker: Worker;
+    try {
+      worker = new Worker(url);
+    } catch {
+      URL.revokeObjectURL(url);
+      resolve(runProblem(code, functionName, tests));
+      return;
+    }
+    let settled = false;
+    const finish = (outcome: RunOutcome) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      worker.terminate();
+      URL.revokeObjectURL(url);
+      resolve(outcome);
+    };
+    const timer = setTimeout(
+      () =>
+        finish({
+          ok: false,
+          compileError: `Execution timed out after ${timeoutMs / 1000}s — check for an infinite loop.`,
+          results: [],
+        }),
+      timeoutMs,
+    );
+    worker.onmessage = (e: MessageEvent<RunOutcome>) => finish(e.data);
+    // Worker-level failures (e.g. non-cloneable return values) fall back to
+    // the in-page runner rather than erroring out.
+    worker.onerror = () => finish(runProblem(code, functionName, tests));
+    worker.postMessage({ code, functionName, tests });
+  });
+}
