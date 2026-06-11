@@ -75,7 +75,23 @@ function usePrefersReducedMotion(): boolean {
 }
 
 // ── Favicon per tab kind ────────────────────────────────────────────────────
-function Favicon({ kind }: { kind: TabKind }) {
+function Favicon({ kind, loading }: { kind: TabKind; loading?: boolean }) {
+  if (loading) {
+    // Chrome swaps the favicon for a spinner while the navigation is in flight.
+    return (
+      <svg
+        width="13"
+        height="13"
+        viewBox="0 0 24 24"
+        fill="none"
+        className="shrink-0 motion-safe:animate-spin text-[var(--ll-muted)]"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="3" strokeOpacity="0.25" />
+        <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+    );
+  }
   if (kind === 'youtube') {
     return (
       <span className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-[3px] bg-[#ff0033]">
@@ -372,7 +388,7 @@ export function BrowserDemo() {
               }`}
               style={{ maxWidth: 190 }}
             >
-              <Favicon kind={tb.kind} />
+              <Favicon kind={tb.kind} loading={urlLoading && tb.active} />
               <span className="truncate text-[12px] font-medium">{tb.label}</span>
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" className="ml-0.5 shrink-0 opacity-50" aria-hidden="true">
                 <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
@@ -418,7 +434,7 @@ export function BrowserDemo() {
             </svg>
             <span className="ll-mono text-[12px] text-[var(--ll-text)]">
               {url || <span className="text-[var(--ll-faint)]">Search or type a URL</span>}
-              {phase === 'newTab' && (
+              {phase === 'newTab' && !urlLoading && (
                 <span className="caret-blink ml-px inline-block h-[1em] w-[1.5px] translate-y-[2px] bg-[var(--ll-text)]" />
               )}
             </span>
