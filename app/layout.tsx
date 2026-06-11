@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { GeistMono } from 'geist/font/mono';
 import { Shantell_Sans } from 'next/font/google';
 import './globals.css';
@@ -9,6 +9,10 @@ const hand = Shantell_Sans({
   variable: '--font-hand',
   display: 'swap',
 });
+
+export const viewport: Viewport = {
+  themeColor: '#fbfaf6',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://leetmeow.vercel.app'),

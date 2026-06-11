@@ -10,7 +10,7 @@ The site is visual-first: recreated portions of the actual extension carry the s
 
 - **Hero browser cinematic** (`app/components/browser-demo.tsx`) — a looping scripted film: a browser opens a new tab, types `youtube.com`, and is intercepted by a faithful replica of the LeetMeow challenge gate; the solution is typed (typo included), submitted, and the real "Are you sure?" screen appears before YouTube loads. Beats documented in [`docs/CINEMATIC-TIMELINE.md`](docs/CINEMATIC-TIMELINE.md).
 - **Locked screen** (`app/components/cinematic/locked-screen.tsx`) — pixel-faithful, minimally animated recreation of the extension's blocked interstitial.
-- **Playable editor** (`app/components/challenge.tsx`) — a real CodeMirror editor with the extension's UI; visitors can solve Two Sum in the page.
+- **Playable editor** (`app/components/challenge.tsx`) — a real CodeMirror editor with the extension's UI; visitors can solve problems from the extension's bank in the page (⌘/Ctrl+Enter to run). Visitor code executes in a throwaway Web Worker with a timeout, so an accidental infinite loop can't freeze the page.
 - **Privacy page** (`app/privacy/page.tsx`) — visual at-a-glance cards + data-flow diagram, full policy retained.
 
 Design intent and constraints: [`docs/REDESIGN-PLAN.md`](docs/REDESIGN-PLAN.md). The extension UI source of truth lives in the [leet repo](https://github.com/Jeremyliu-621/leet) (`src/pages/`).
