@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { javascript } from '@codemirror/lang-javascript';
-import { EditorView } from '@codemirror/view';
+import { EditorView, keymap } from '@codemirror/view';
+import { Prec } from '@codemirror/state';
 import { defaultHighlightStyle, syntaxHighlighting } from '@codemirror/language';
 import { PROBLEMS, runProblem, fmt, type Problem, type RunOutcome } from '../lib/problems';
 
@@ -63,6 +64,16 @@ const cmThemeLeetmeow = EditorView.theme(
 );
 
 const cmExtensions = [javascript(), cmThemeLeetmeow, syntaxHighlighting(defaultHighlightStyle)];
+
+// Mac shows ⌘; everyone else gets Ctrl. Resolved after hydration so the
+// static export stays platform-neutral.
+function useShortcutKeys() {
+  const [isMac, setIsMac] = useState(false);
+  useEffect(() => {
+    setIsMac(/Mac|iPhone|iPad/.test(navigator.platform));
+  }, []);
+  return isMac ? { run: '⌘↵', submit: '⌘⇧↵' } : { run: 'Ctrl+↵', submit: 'Ctrl+⇧↵' };
+}
 
 // ── tiny markdown (problem description) ─────────────────────────────────────
 
@@ -167,6 +178,7 @@ function RunActions({
   verdictMode: 'run' | 'submit';
   size?: 'sm' | 'md';
 }) {
+  const keys = useShortcutKeys();
   const pad = size === 'sm' ? 'px-3 py-1' : 'px-4 py-1.5';
   const textSize = size === 'sm' ? 'text-[11px]' : 'text-[12px]';
   return (
@@ -182,8 +194,8 @@ function RunActions({
           onClick={onRun}
           disabled={isRunning}
           aria-label="Run visible test cases"
-          title="Run (⌘↵)"
-          className={`inline-flex items-center gap-1.5 ${pad} ${textSize} font-medium text-[var(--ll-text)] transition-colors hover:bg-[var(--ll-surface)] active:bg-[var(--ll-bg)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50`}
+          title={`Run (${keys.run})`}
+          className={`inline-flex items-center gap-1.5 ${pad} ${textSize} font-medium text-[var(--ll-text)] transition-colors hover:bg-[var(--ll-surface)] active:bg-[var(--ll-bg)] disabled:cursor-not-allowed disabled:opacity-50`}
         >
           {isRunning && verdictMode === 'run' ? (
             <Spinner />
@@ -200,8 +212,8 @@ function RunActions({
           onClick={onSubmit}
           disabled={isRunning}
           aria-label="Submit solution against all test cases"
-          title="Submit (⌘⇧↵)"
-          className={`inline-flex items-center gap-1.5 ${pad} ${textSize} font-semibold text-[var(--ll-success)] transition-colors hover:bg-[var(--ll-surface)] active:bg-[var(--ll-bg)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-50`}
+          title={`Submit (${keys.submit})`}
+          className={`inline-flex items-center gap-1.5 ${pad} ${textSize} font-semibold text-[var(--ll-success)] transition-colors hover:bg-[var(--ll-surface)] active:bg-[var(--ll-bg)] disabled:cursor-not-allowed disabled:opacity-50`}
         >
           {isRunning && verdictMode === 'submit' ? (
             <Spinner />
@@ -486,7 +498,7 @@ function TestResultCard({
       <button
         type="button"
         onClick={() => setExpanded((e) => !e)}
-        className="flex w-full items-center gap-2 px-3 py-2 text-left focus:outline-none"
+        className="flex w-full items-center gap-2 px-3 py-2 text-left"
         aria-expanded={expanded}
       >
         <span
@@ -552,6 +564,7 @@ function Terminal({
   running: boolean;
 }) {
   const [tab, setTab] = useState<'output' | 'testcases'>('output');
+  const keys = useShortcutKeys();
   const entries = useMemo(() => (outcome ? buildEntries(outcome, mode) : []), [outcome, mode]);
   const passed = outcome ? outcome.results.filter((r) => r.pass).length : 0;
   const total = outcome ? outcome.results.length : 0;
@@ -628,9 +641,9 @@ function Terminal({
               <p className="text-sm text-[var(--ll-muted)]">No test results yet</p>
               <p className="flex items-center gap-1.5 ll-mono text-[10px] text-[var(--ll-faint)]">
                 Press
-                <kbd className="rounded border border-[var(--ll-border)] bg-[var(--ll-surface-2)] px-1 py-px text-[9px]">⌘↵</kbd>
+                <kbd className="rounded border border-[var(--ll-border)] bg-[var(--ll-surface-2)] px-1 py-px text-[9px]">{keys.run}</kbd>
                 to run, or
-                <kbd className="rounded border border-[var(--ll-border)] bg-[var(--ll-surface-2)] px-1 py-px text-[9px]">⌘⇧↵</kbd>
+                <kbd className="rounded border border-[var(--ll-border)] bg-[var(--ll-surface-2)] px-1 py-px text-[9px]">{keys.submit}</kbd>
                 to submit
               </p>
             </div>
@@ -692,6 +705,9 @@ export function Challenge() {
   const problem = useMemo(() => PROBLEMS.find((p) => p.id === activeId)!, [activeId]);
   const code = codeById[activeId];
   const runningTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // The keymap closes over a ref so the extension array stays stable while
+  // `execute` is recreated per keystroke.
+  const executeRef = useRef<(which: 'run' | 'submit') => void>(() => {});
 
   const switchTo = (id: string) => {
     setActiveId(id);
@@ -712,6 +728,21 @@ export function Challenge() {
       }, 320);
     },
     [code, problem],
+  );
+  executeRef.current = execute;
+
+  // ⌘↵ / Ctrl+↵ runs, ⌘⇧↵ / Ctrl+⇧↵ submits — the shortcuts the UI advertises.
+  const extensions = useMemo(
+    () => [
+      Prec.high(
+        keymap.of([
+          { key: 'Mod-Enter', preventDefault: true, run: () => (executeRef.current('run'), true) },
+          { key: 'Mod-Shift-Enter', preventDefault: true, run: () => (executeRef.current('submit'), true) },
+        ]),
+      ),
+      ...cmExtensions,
+    ],
+    [],
   );
 
   return (
@@ -752,7 +783,7 @@ export function Challenge() {
                     value={activeId}
                     onChange={(e) => switchTo(e.target.value)}
                     aria-label="Select problem"
-                    className="rounded-md border border-[var(--ll-border)] bg-[var(--ll-surface-2)] px-2.5 py-1 text-[11px] font-medium text-[var(--ll-text)] transition-colors hover:border-[var(--ll-border-strong)] focus:outline-none"
+                    className="rounded-md border border-[var(--ll-border)] bg-[var(--ll-surface-2)] px-2.5 py-1 text-[11px] font-medium text-[var(--ll-text)] transition-colors hover:border-[var(--ll-border-strong)]"
                   >
                     {PROBLEMS.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -781,7 +812,7 @@ export function Challenge() {
               <div role="group" aria-label="Code editor — JavaScript" className="min-h-0 flex-1 overflow-hidden">
                 <CodeMirror
                   value={code}
-                  extensions={cmExtensions}
+                  extensions={extensions}
                   basicSetup={{
                     lineNumbers: true,
                     foldGutter: false,

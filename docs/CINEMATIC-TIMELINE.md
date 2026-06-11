@@ -42,11 +42,11 @@ Full loop ≈ **38 s** (code typing dominates — intentionally slow per the des
 
 | Target | x% | y% |
 |--------|----|----|
-| `+` new-tab button (zoomed) | 22 | 4.5 |
+| `+` new-tab button (zoomed) | 20 | 4.5 |
 | Omnibox | 45 | 10 |
 | Submit button (gate top bar) | 51 | 17 |
 | Editor body | 64 | 56 |
-| "open youtube.com anyway" | 50 | 86 |
+| "open youtube.com anyway" | 50 | 76 |
 
 If the browser chrome layout changes (tab widths, toolbar height), re-shoot with a Playwright
 script against `next dev` and re-tune these — see `docs/REDESIGN-PLAN.md`.
