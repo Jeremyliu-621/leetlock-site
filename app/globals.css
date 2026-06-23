@@ -247,32 +247,48 @@
    strips heading and list styling, so the long-form documents restore it in
    one place here. */
 @layer components {
-  .legal {
+  .legal,
+  .prose {
     @apply text-[16px] leading-relaxed text-ink-soft;
   }
-  .legal h2 {
+  .legal h2,
+  .prose h2 {
     @apply mt-12 mb-3 text-[1.4rem] font-extrabold tracking-tight text-ink;
   }
-  .legal h3 {
+  .legal h3,
+  .prose h3 {
     @apply mt-7 mb-2 text-[1.1rem] font-bold text-ink;
   }
-  .legal p {
+  .legal p,
+  .prose p {
     @apply my-4;
   }
-  .legal ul {
+  .legal ul,
+  .prose ul {
     @apply my-4 list-disc space-y-2 pl-6;
   }
-  .legal li {
+  .prose ol {
+    @apply my-4 list-decimal space-y-2 pl-6;
+  }
+  .legal li,
+  .prose li {
     @apply pl-1;
   }
-  .legal a {
+  .legal a,
+  .prose a {
     @apply font-semibold text-ink underline underline-offset-2 hover:text-ink-soft;
   }
-  .legal strong {
+  .legal strong,
+  .prose strong {
     @apply font-bold text-ink;
   }
-  .legal code {
+  .legal code,
+  .prose code {
     @apply rounded px-1.5 py-0.5 font-mono text-[13px] text-ink;
     background-color: rgba(61, 61, 61, 0.1);
+  }
+  /* Pull-quote / aside inside an article. */
+  .prose blockquote {
+    @apply my-6 border-l-[3px] border-ink pl-5 text-[1.05rem] font-semibold italic text-ink;
   }
 }

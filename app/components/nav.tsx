@@ -43,6 +43,12 @@ export function Nav() {
 
         <div className="flex items-center gap-5">
           <a
+            href="/blog"
+            className="hidden text-[15px] text-muted transition-colors hover:text-ink sm:inline"
+          >
+            Blog
+          </a>
+          <a
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"

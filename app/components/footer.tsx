@@ -11,6 +11,9 @@ export function Footer() {
           <span className="text-muted">· MIT © 2026</span>
         </div>
         <nav className="flex items-center gap-5 text-[15px] text-muted">
+          <a href="/blog" className="transition-colors hover:text-ink">
+            Blog
+          </a>
           <a href="/privacy" className="transition-colors hover:text-ink">
             Privacy
           </a>

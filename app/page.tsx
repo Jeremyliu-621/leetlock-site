@@ -4,8 +4,18 @@ import { Footer } from './components/footer';
 import { BrowserDemo } from './components/browser-demo';
 import { LockedScreen } from './components/cinematic/locked-screen';
 import { BlockGraphic, SolveGraphic, UnlockGraphic } from './components/how-graphics';
-
-const GITHUB_URL = 'https://github.com/Jeremyliu-621/leet';
+import { Features } from './components/features';
+import { FAQ } from './components/faq';
+import { JsonLd } from './components/json-ld';
+import { HOME_FAQ } from './lib/faqs';
+import {
+  GITHUB_URL,
+  graph,
+  softwareApplicationSchema,
+  websiteSchema,
+  organizationSchema,
+  faqSchema,
+} from './lib/site';
 
 // Visual-first: the page is carried by recreated portions of the actual
 // extension. Copy is kept to single lines wherever possible.
@@ -161,12 +171,22 @@ function CTA() {
 export default function Page() {
   return (
     <>
+      <JsonLd
+        data={graph(
+          organizationSchema,
+          websiteSchema,
+          softwareApplicationSchema,
+          faqSchema(HOME_FAQ),
+        )}
+      />
       <Nav />
       <main id="main">
         <Hero />
         <HowItWorks />
+        <Features />
         <CalmSection />
         <YourTurn />
+        <FAQ />
         <CTA />
       </main>
       <Footer />

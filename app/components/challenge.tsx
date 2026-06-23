@@ -844,9 +844,13 @@ export function Challenge() {
                   style={{ height: '100%' }}
                   onChange={(v) => setCodeById((prev) => ({ ...prev, [activeId]: v }))}
                   onUpdate={(vu) => {
+                    if (!vu.selectionSet && !vu.docChanged) return;
                     const head = vu.state.selection.main.head;
                     const line = vu.state.doc.lineAt(head);
-                    setCursor({ line: line.number, col: head - line.from + 1 });
+                    const next = { line: line.number, col: head - line.from + 1 };
+                    setCursor((prev) =>
+                      prev.line === next.line && prev.col === next.col ? prev : next
+                    );
                   }}
                 />
               </div>
